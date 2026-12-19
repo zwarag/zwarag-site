@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPC Drilla - Browser Simulator</title>
+  <link rel="stylesheet" href="style.css?v=drilla-5">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">MPC DRILLA</span>
+      <span class="subtitle">MPC Sample simulator · Harrys Kavan (@zwarag)</span>
+    </div>
+    <div class="toolbar">
+      <button id="btn-audio" class="tool-btn accent">Enable Audio</button>
+      <button id="btn-layout" class="tool-btn">Layout: Standard</button>
+      <button id="btn-add-grooves" class="tool-btn" title="Playtest a local JSON file with synth sounds" disabled>Add Grooves</button>
+      <input id="groove-file" type="file" accept=".json" hidden>
+      <button id="btn-reset-save" class="tool-btn">Reset Save</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite"></div>
+
+    <section class="mpc-chassis" aria-label="Akai MPC Sample Simulator">
+      <div class="chassis-top">
+        <div class="knobs-col">
+          <div class="knob-group">
+            <label for="knob-vol">MAIN VOL <span id="val-vol">85%</span></label>
+            <input id="knob-vol" type="range" min="0" max="127" value="108">
+          </div>
+          <div class="knob-group">
+            <label for="knob-k1"><span id="lbl-k1">K1 CLICK</span> <span id="val-k1">100%</span></label>
+            <input id="knob-k1" type="range" min="0" max="127" value="127">
+          </div>
+          <div class="knob-group">
+            <label for="knob-k2"><span id="lbl-k2">K2 BACKING</span> <span id="val-k2">78%</span></label>
+            <input id="knob-k2" type="range" min="0" max="127" value="99">
+          </div>
+          <div class="knob-group">
+            <label for="knob-k3"><span id="lbl-k3">K3 FILTER</span> <span id="val-k3">100%</span></label>
+            <input id="knob-k3" type="range" min="0" max="127" value="127">
+          </div>
+        </div>
+
+        <div class="screen-col">
+          <div class="lcd-bezel">
+            <canvas id="lcd" width="320" height="240" aria-label="MPC Drilla display"></canvas>
+          </div>
+          <div class="softkeys">
+            <button class="hw-btn soft" data-btn="0">B1 <kbd>J</kbd></button>
+            <button class="hw-btn soft" data-btn="1">B2 <kbd>K</kbd></button>
+            <button class="hw-btn soft" data-btn="2">B3 <kbd>L</kbd></button>
+          </div>
+        </div>
+
+        <div class="controls-col">
+          <div class="controls-header">
+            <span class="enc-label">DATA WHEEL</span>
+            <button class="hw-btn pwr" data-btn="24" title="Power / System Menu">PWR</button>
+          </div>
+          <div class="encoder-box">
+            <div class="enc-row">
+              <button class="hw-btn small" id="enc-left" title="Wheel Left (-)">&lt; <kbd>[</kbd></button>
+              <button class="hw-btn wheel" data-btn="8" title="Wheel Push">PUSH</button>
+              <button class="hw-btn small" id="enc-right" title="Wheel Right (+)">&gt; <kbd>]</kbd></button>
+            </div>
+          </div>
+          <div class="transport-grid">
+            <button class="hw-btn" data-btn="6">- <kbd>-</kbd></button>
+            <button class="hw-btn" data-btn="7">+ <kbd>=</kbd></button>
+            <button class="hw-btn stop" data-btn="4">STOP <kbd>Esc</kbd></button>
+            <button class="hw-btn play" data-btn="3">PLAY <kbd>Spc</kbd></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pads-deck">
+        <div class="bank-col" aria-label="Left Hardware Buttons">
+          <div class="bank-grid">
+            <button class="hw-btn bank-btn shift-btn" data-btn="5" title="Hold Shift key or click to latch"><span>SHIFT</span><kbd>Shf</kbd></button>
+            <button class="hw-btn bank-btn" data-btn="15" title="Toggle Standard / Mirrored Layout"><span>PAD BANK</span><kbd>B</kbd></button>
+            <button class="hw-btn bank-btn" data-btn="19"><span>16 LVL</span><kbd>G</kbd></button>
+            <button class="hw-btn bank-btn" data-btn="14"><span>NOTE RPT</span><kbd>N</kbd></button>
+            <button class="hw-btn bank-btn" data-btn="13"><span>ERASE</span><kbd>Bksp</kbd></button>
+            <button class="hw-btn bank-btn" data-btn="17"><span>MUTE</span><kbd>M</kbd></button>
+            <button class="hw-btn bank-btn" data-btn="18"><span>LOOP</span><kbd>O</kbd></button>
+            <button class="hw-btn bank-btn" data-btn="16"><span>CHOP</span><kbd>H</kbd></button>
+          </div>
+        </div>
+
+        <div class="pad-grid" id="pad-grid">
+          <!-- Populated by app.js in physical layout: Row 4 (13-16) top -> Row 1 (1-4) bottom -->
+        </div>
+
+        <div class="bank-col" aria-label="Right Hardware Buttons">
+          <div class="bank-grid">
+            <button class="hw-btn bank-btn" data-btn="11"><span>SAMPLE</span></button>
+            <button class="hw-btn bank-btn" data-btn="12"><span>SEQ</span></button>
+            <button class="hw-btn bank-btn" data-btn="9"><span>PAD FX</span></button>
+            <button class="hw-btn bank-btn" data-btn="10"><span>KNOB FX</span></button>
+            <button class="hw-btn bank-btn" data-btn="20"><span>SMP SEL</span><kbd>P</kbd></button>
+            <button class="hw-btn bank-btn" data-btn="21"><span>TAP TMP</span><kbd>T</kbd></button>
+            <button class="hw-btn bank-btn rec" data-btn="22"><span>SMP REC</span></button>
+            <button class="hw-btn bank-btn rec" data-btn="23"><span>SEQ REC</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="legend">
+      <h2>Quick controls</h2>
+      <ul>
+        <li><strong>Home:</strong> Choose Beat Highway with <code>Z</code> (P1) or 30 Min Practice with <code>V</code> (P4). Press <code>L</code> or tap the highlighted pad to open.</li>
+        <li><strong>Beat Highway:</strong> Choose Learn for Day One to Pro or Grooves to browse by genre and song. Add Grooves lets you try a local JSON file with synth sounds.</li>
+        <li><strong>Highway timing:</strong> Play when the dot is centered in the note. Shared notes have one hole with a pad number on each side. Blue top = early, yellow bottom = late, green = on time, red = missed. <code>T</code> calibrates from the intro; turn the wheel (<code>[</code> / <code>]</code>) at results for detail.</li>
+        <li><strong>Timing Lab:</strong> Press <code>Shift + T</code> on a Highway intro. Set the tempo with the wheel; <code>L</code> starts each trial. Tap <code>D</code> (P7), adding <code>V</code> (P4) only for the paired trial. No scores or calibration changes.</li>
+        <li><strong>Drills:</strong> Press <code>O</code> (LOOP) on Results to repeat the suggested bar. <code>K</code> demonstrates, <code>L</code> retries the song. On a Day One intro, <code>O</code> opens the stages instead.</li>
+        <li><strong>30-minute practice:</strong> Press <code>V</code> then <code>L</code>. Tap once per click for warm-up feedback. Recall starts with notes; press <code>K</code> during memory play to get them back. <code>L</code> starts each block; <code>K</code> skips from the plan.</li>
+        <li><strong>Pads (4x4):</strong> Row 4 = <code>1 2 3 4</code> (Lime), Row 3 = <code>Q W E R</code> (Magenta), Row 2 = <code>A S D F</code> (Amber), Row 1 = <code>Z X C V</code> (Cyan).</li>
+        <li><strong>Soft keys &amp; Transport:</strong> <code>J</code> / <code>K</code> / <code>L</code> = B1 / B2 / B3, <code>Space</code> = Play / Start, <code>Esc</code> = Stop / Back, <code>-</code> / <code>=</code> = Speed / - +, <code>[</code> / <code>]</code> = Data Wheel.</li>
+        <li><strong>Hardware buttons:</strong> <code>Shift</code> = hold or click on-screen <code>SHIFT</code> to latch, <code>Backspace</code> = Erase / Undo, <code>M</code> = Mute, <code>B</code> = Pad Bank, <code>G</code> = 16 Lvl, <code>N</code> = Note Rpt, <code>O</code> = Loop, <code>H</code> = Chop, <code>P</code> = Smp Sel, plus clickable <code>PWR</code> &amp; mode buttons.</li>
+        <li><strong>Status:</strong> <span id="status-line">Loading WASM core...</span></li>
+      </ul>
+    </aside>
+  </main>
+
+  <script src="app.js?v=drilla-9"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Modern Grooves — based on MPC Quest by the MPC Quest Contributors.
+https://github.com/mattaereal/mpc-quest/tree/eba98b3103ed545f5d69915990ce083bcd0f8b3e
+Charts and sound synthesis from tools/gen_genre_packs.py under the project's MIT license (see LICENSE).
+All WAV files synthesized by that script. No external recordings.
