@@ -1,0 +1,62 @@
+---
+interface Props {
+  clip: 'highway' | 'practice'
+  title: string
+  description: string
+}
+const { clip, title, description } = Astro.props
+---
+<figure class="replay">
+  <div class="unit">
+    <div class="label">{title}<span></span></div>
+    <video controls loop muted playsinline width="640" height="480" preload="none" aria-label={title} aria-describedby={clip} poster={`/drilla/${clip}.png`} src={`/drilla/${clip}.mp4`}></video>
+    <div class="transport" hidden>
+      <button class="play" type="button">Play</button>
+      <button class="audio" type="button">Watch with sound</button>
+      <a href={`/drilla/${clip}.mp4`} aria-label={`Open ${title} video`}>Open ↗</a>
+    </div>
+  </div>
+  <figcaption id={clip}>{description}</figcaption>
+</figure>
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const clips = document.querySelectorAll<HTMLVideoElement>('.replay video')
+  for (const video of clips) {
+    const controls = video.parentElement!.querySelector<HTMLElement>('.transport')!
+    const play = controls.querySelector('button.play')!
+    const audio = controls.querySelector('button.audio')!
+    let stopped = false
+    const start = () => video.play().catch(() => {
+      if (video.error) play.textContent = 'Unavailable'
+    })
+    const sync = () => {
+      play.textContent = video.paused ? 'Play' : 'Pause'
+      audio.textContent = video.muted ? 'Watch with sound' : 'Mute'
+    }
+    video.addEventListener('play', sync)
+    video.addEventListener('pause', sync)
+    video.addEventListener('volumechange', sync)
+    play.addEventListener('click', () => {
+      stopped = !video.paused
+      if (stopped) video.pause()
+      else start()
+    })
+    audio.addEventListener('click', () => {
+      video.muted = !video.muted
+      if (video.muted) return
+      for (const other of clips) if (other !== video) other.muted = true
+      stopped = false
+      video.currentTime = 0
+      start()
+    })
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        video.pause()
+        video.muted = true
+      } else if (!reduced.matches && !stopped) start()
+    })
+    observer.observe(video)
+    video.controls = false
+    controls.hidden = false
+  }
+</script>

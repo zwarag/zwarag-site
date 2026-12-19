@@ -1,0 +1,110 @@
+---
+import '../../style/drilla.css'
+
+const title = 'MPC Drilla — Beat Highway by Harrys Kavan'
+const description = 'Learn finger drumming with 31 playable beats. Use your keyboard, tap the pads, or download MPC Drilla for the Akai MPC Sample.'
+const keys = 'ZXCVASDFQWER1234'
+const sounds = ['Kick', 'Snare', 'Closed hat', 'Open hat', '808 kick', 'Clap', 'Alt hat', 'Ride', 'Low tom', 'Rimshot', 'High tom', 'Perc', 'Dm9', 'G13', 'Cmaj9', 'A7']
+const controls = [12, 8, 4, 0].flatMap(first => [0, 1, 2, 3].map(i => first + i))
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Harrys Kavan" />
+    <meta name="theme-color" content="#090925" />
+    <link rel="canonical" href={new URL('/drilla/play/', Astro.site)} />
+    <link rel="icon" href="/drilla/harrys.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/drilla/space-grotesk.woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/drilla/share.png', Astro.site)} />
+    <meta property="og:url" content={new URL('/drilla/play/', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@zwarag" />
+  </head>
+  <body>
+    <header>
+      <a href="/drilla/" class="author"><img src="/drilla/harrys.png" width="40" height="40" alt="" />MPC Drilla</a>
+      <nav aria-label="Game">
+        <button data-dialog="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.4 12 13 12 14m0 3v.1"/></svg>How to play</button>
+        <button data-dialog="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download<span> for MPC</span></button>
+      </nav>
+    </header>
+    <main>
+      <h1><img src="/drilla/title.png" alt="MPC Drilla" width="407" height="62" fetchpriority="high" /></h1>
+      <p class="tagline">Learn finger drumming. <strong>No MPC required.</strong></p>
+      <section id="deck" aria-labelledby="game-title">
+        <div class="panel">
+          <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+          <div class="rail">
+            <h2 id="game-title"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></svg>Beat Highway</h2>
+            <div class="vents" aria-hidden="true"></div>
+            <div class="mix">
+              <button id="mute" aria-label="Mute sound" title="Mute sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="quiet" d="m16 9 6 6m0-6-6 6"/></svg></button>
+              <input type="range" min="0" max="100" value="75" id="volume" aria-label="Volume" />
+              <button id="expand" aria-label="Enter full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+            </div>
+          </div>
+          <div class="screen">
+            <canvas width="640" height="448" id="road" aria-label="Beat Highway. Match each falling key to its target dot."></canvas>
+            <div id="hud" aria-live="polite"></div>
+            <div id="notice" role="status">Loading sounds…</div>
+            <noscript>Enable JavaScript to play Beat Highway.</noscript>
+          </div>
+          <div id="pads" role="group" aria-label="Drum pads">
+            {controls.map(i => (
+              <button data-pad={i} aria-label={`${keys[i]}: ${sounds[i]}`} disabled>
+                <kbd>{keys[i]}</kbd><small>{sounds[i]}</small>
+              </button>
+            ))}
+          </div>
+          <div class="selector">
+            <button id="previous" aria-label="Previous beat" disabled><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+            <label>
+              <span id="number"></span><b id="song">Choose a beat</b><span id="tempo"></span>
+              <select id="beats" aria-label="Choose a beat" disabled></select>
+            </label>
+            <button id="next" aria-label="Next beat" disabled><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="transport">
+            <button id="play" disabled><svg viewBox="0 0 20 20"><path class="start" d="M4 2v16l13-8Z"/><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg><span>Play beat</span><kbd>Space</kbd></button>
+            <button id="reset" title="Reset beat (Esc)" aria-label="Reset beat" disabled><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+          </div>
+        </div>
+      </section>
+      <p class="hint"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M19 9h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></svg>Use your keyboard or tap the pads</p>
+    </main>
+    <footer>
+      <a href="https://x.com/zwarag"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.3-7-6.2 7H1.7L9.6 13 1.1 2h7.1l4.8 6.4L18.9 2Zm-1.1 18h1.9L7.1 3.9H5.2Z"/></svg>@zwarag</a>
+      <a href="/drilla/game/web/">Full simulator <span>↗</span></a>
+      <a href="https://github.com/zwarag/mpc-drilla">Source on GitHub</a>
+      <a href="/drilla/#credits">Credits</a>
+    </footer>
+    <dialog id="guide" aria-labelledby="help-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="help-title">How to play</h2>
+      <p>Select a beat under the highway. Start with <b>Kick and Snare</b>: press <kbd>Z</kbd> for kick and <kbd>X</kbd> for snare. On touchscreens, tap the matching pads.</p>
+      <p>Press <b>Play beat</b>. Count four clicks, then strike when the dot lines up with the hole in the note. Two notes side by side? Play both together.</p>
+      <div class="grades"><b>Early</b><b>On time</b><b>Late</b><b>Missed</b></div>
+      <p><kbd>Space</kbd> plays or pauses. <kbd>Esc</kbd> resets the beat. You can also play the pads freely before starting. Wired headphones help keep the sound in sync.</p>
+      <a href="/drilla/game/web/">Try the full simulator with 30 Min Practice ↗</a>
+    </dialog>
+    <dialog id="download" aria-labelledby="get-title">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2 id="get-title">Get MPC Drilla</h2>
+      <p>Free community mod for the <b>Akai MPC Sample</b>. Tested on firmware 1.4.0.8 with <a href="https://sampleboot.com/">SampleBoot</a>. Includes Beat Highway and 30 Min Practice.</p>
+      <ol>
+        <li>Back up your microSD card and any existing Drilla save. Install SampleBoot first.</li>
+        <li>Extract the <b>MPC Drilla</b> folder into <code>autorun/mods/</code> on the card. Leave the root <code>autorun.sh</code> alone.</li>
+        <li>Safely eject, reboot and choose <b>MPC Drilla</b> in SampleBoot.</li>
+      </ol>
+      <a class="download" href="https://github.com/zwarag/mpc-drilla/releases/latest/download/mpc-drilla.zip">Download SampleBoot ZIP</a>
+      <p>To uninstall, back up <code>MPC-Quest/save.json</code> inside the mod and remove only the MPC Drilla folder.</p>
+    </dialog>
+    <script src="../../scripts/drilla.js"></script>
+  </body>
+</html>

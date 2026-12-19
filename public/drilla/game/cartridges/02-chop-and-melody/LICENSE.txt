@@ -1,0 +1,7 @@
+Chop & Melody Lab — charts by MPC Quest Contributors, retained from
+https://github.com/mattaereal/mpc-quest/tree/eba98b3103ed545f5d69915990ce083bcd0f8b3e
+Original chart terms: CC BY 4.0 / CC0 1.0
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/publicdomain/zero/1.0/
+All WAV files synthesized by tools/gen_genre_packs.py. No external recordings.
+Kit synthesis: Harrys Kavan and MPC Quest Contributors, MIT (see LICENSE).

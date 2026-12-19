@@ -1,0 +1,73 @@
+---
+const title = 'Harrys Kavan · @zwarag'
+const description = 'I’m Harrys, a developer from Austria. I build things I wish existed. Lately, a finger drumming game for a drum machine.'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href="/drilla/harrys.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/drilla/share.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@zwarag" />
+    <meta name="theme-color" content="#0a0a20" />
+  </head>
+  <body>
+    <header>
+      <a href="https://x.com/zwarag" class="handle"><img src="/drilla/harrys.png" width="48" height="48" alt="" />@zwarag</a>
+      <nav><a href="https://github.com/zwarag">GitHub ↗</a><a href="https://x.com/zwarag">Follow on X ↗</a></nav>
+    </header>
+    <main>
+      <h1>Hey, I’m Harrys<span>.</span></h1>
+      <p>I’m a developer from Austria. I build things I wish existed, then share how they turned out.</p>
+      <h2>Latest project</h2>
+      <a href="/drilla/" class="project">
+        <div class="art"><img src="/drilla/title.png" alt="" width="407" height="62" /></div>
+        <div class="intro">
+          <h3>MPC Drilla <span>→</span></h3>
+          <p>I bought a drum machine to learn finger drumming. Naturally, I ended up making a game for it.</p>
+          <strong>Meet the Mediocre Producers Club</strong>
+        </div>
+      </a>
+    </main>
+    <footer>Harrys Kavan <a href="https://www.kavan.at/">Professional profile ↗</a></footer>
+  </body>
+</html>
+<style>
+  @font-face { font-family: Space; src: url(/drilla/space-grotesk.woff2) format('woff2'); font-weight: 300 700; font-display: swap }
+  body { margin: auto; width: min(89%, 900px); background: #0a0a20; color: #faf8ff; font: 500 17px/1.5 Space,sans-serif }
+  header, footer, nav, .handle { display: flex; justify-content: space-between; align-items: center; gap: 1.6em }
+  header { padding: 26px 0; font-size: 15px }
+  .handle { gap: 9px; font-size: 20px }
+  a { color: inherit; font-weight: 700; text-decoration: none }
+  a:hover, strong { color: #69f7ff }
+  :focus-visible { outline: 3px solid #69f7ff; outline-offset: 6px }
+  h1 { font-size: clamp(42px,8vw,82px); line-height: 1; letter-spacing: -.075em; margin: clamp(44px,8vh,100px) 0 20px }
+  span { color: #ff79b5 }
+  p { color: #cbcbe2; margin: 0; font-weight: 500; text-wrap: pretty }
+  main > p { font-size: clamp(19px,2.4vw,25px); max-width: 27em }
+  h2 { margin: 64px 0 17px; text-transform: uppercase; font: bold 14px monospace; color: #ff93c2; letter-spacing: .12em }
+  .project { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid #3c385d; background: #15152d; border-radius: 20px }
+  .project:hover { border-color: #69f7ff }
+  .art { display: grid; place-items: center; background: url(/drilla/night.png) center / cover; min-height: 210px }
+  img, .art { image-rendering: pixelated }
+  .art img { width: 85%; height: auto; margin-bottom: 12% }
+  .intro { padding: clamp(24px,4vw,38px) }
+  h3 { margin: 0 0 10px; font-size: 32px; letter-spacing: -.04em; display: flex; justify-content: space-between }
+  strong { display: block; font-size: 15px; margin-top: 24px }
+  footer { margin: 56px 0 30px; border-top: 1px solid #32304a; padding-top: 22px; color: #acaaca; font-size: 14px }
+  @media (max-width: 700px) {
+    .project { grid-template-columns: auto }
+    .art { aspect-ratio: 1.85; min-height: 0 }
+    .handle { font-size: 16px; gap: 4px }
+    .handle img { width: 33px; height: auto }
+    header, nav, footer { font-size: 13px; gap: 12px }
+    h2 { margin-top: 42px }
+  }
+</style>

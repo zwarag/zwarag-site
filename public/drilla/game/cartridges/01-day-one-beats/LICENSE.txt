@@ -1,0 +1,5 @@
+Day One to Pro — based on MPC Quest by the MPC Quest Contributors.
+Original CC0 charts and bass parts: https://creativecommons.org/publicdomain/zero/1.0/
+Drilla arrangements and kit synthesis: Harrys Kavan and MPC Quest Contributors.
+All WAV files synthesized by tools/gen_genre_packs.py. No external recordings.
+Drilla additions and synthesized audio: MIT (see the distribution's LICENSE).

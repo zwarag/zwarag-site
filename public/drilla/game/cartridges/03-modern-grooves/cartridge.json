@@ -1,0 +1,2289 @@
+{
+  "id": "03-modern-grooves",
+  "title": "MODERN GROOVES",
+  "author": "MPC Quest",
+  "license": "CC-BY-4.0",
+  "version": "0.6.0",
+  "kit": [
+    {
+      "pad": 0,
+      "name": "909 KICK",
+      "sample": "kits/kick_909.wav",
+      "gain": 1.16,
+      "pan": 0.0,
+      "choke_group": -1,
+      "synth_fallback": "kick"
+    },
+    {
+      "pad": 1,
+      "name": "909 SNR",
+      "sample": "kits/snare_909.wav",
+      "gain": 1.12,
+      "pan": 0.0,
+      "choke_group": -1,
+      "synth_fallback": "snare"
+    },
+    {
+      "pad": 2,
+      "name": "909 HAT",
+      "sample": "kits/hat_909_cl.wav",
+      "gain": 0.88,
+      "pan": 0.16,
+      "choke_group": 1,
+      "synth_fallback": "closed_hat"
+    },
+    {
+      "pad": 3,
+      "name": "OPEN HT",
+      "sample": "kits/hat_909_op.wav",
+      "gain": 0.68,
+      "pan": 0.22,
+      "choke_group": 1,
+      "synth_fallback": "open_hat"
+    },
+    {
+      "pad": 4,
+      "name": "808 SUB",
+      "sample": "kits/sub_808_f.wav",
+      "gain": 1.15,
+      "pan": 0.0,
+      "choke_group": -1,
+      "synth_fallback": "kick"
+    },
+    {
+      "pad": 5,
+      "name": "TRP CLP",
+      "sample": "kits/clap_trap.wav",
+      "gain": 1.08,
+      "pan": 0.06,
+      "choke_group": -1,
+      "synth_fallback": "clap"
+    },
+    {
+      "pad": 6,
+      "name": "SHAKER",
+      "sample": "kits/shaker.wav",
+      "gain": 0.84,
+      "pan": -0.18,
+      "choke_group": 1,
+      "synth_fallback": "closed_hat"
+    },
+    {
+      "pad": 7,
+      "name": "RIDE",
+      "sample": "kits/ride_909.wav",
+      "gain": 0.8,
+      "pan": 0.26,
+      "choke_group": -1,
+      "synth_fallback": "ride"
+    },
+    {
+      "pad": 8,
+      "name": "LO TOM",
+      "sample": "kits/tom_909_lo.wav",
+      "gain": 0.96,
+      "pan": -0.22,
+      "choke_group": -1,
+      "synth_fallback": "tom_low"
+    },
+    {
+      "pad": 9,
+      "name": "CLAVE",
+      "sample": "kits/clave_rim.wav",
+      "gain": 0.94,
+      "pan": -0.14,
+      "choke_group": -1,
+      "synth_fallback": "rim"
+    },
+    {
+      "pad": 10,
+      "name": "HI TOM",
+      "sample": "kits/tom_909_hi.wav",
+      "gain": 0.96,
+      "pan": 0.22,
+      "choke_group": -1,
+      "synth_fallback": "tom_high"
+    },
+    {
+      "pad": 11,
+      "name": "COWBELL",
+      "sample": "kits/cowbell.wav",
+      "gain": 0.9,
+      "pan": -0.2,
+      "choke_group": -1,
+      "synth_fallback": "perc"
+    },
+    {
+      "pad": 12,
+      "name": "Fm9",
+      "sample": "kits/synth_fm9.wav",
+      "gain": 0.92,
+      "pan": -0.1,
+      "choke_group": 2,
+      "synth_fallback": "chord1"
+    },
+    {
+      "pad": 13,
+      "name": "Dbmaj7",
+      "sample": "kits/synth_dbmaj7.wav",
+      "gain": 0.92,
+      "pan": 0.1,
+      "choke_group": 2,
+      "synth_fallback": "chord2"
+    },
+    {
+      "pad": 14,
+      "name": "Eb6",
+      "sample": "kits/synth_eb6.wav",
+      "gain": 0.92,
+      "pan": -0.1,
+      "choke_group": 2,
+      "synth_fallback": "chord1"
+    },
+    {
+      "pad": 15,
+      "name": "Cm7",
+      "sample": "kits/synth_cm7.wav",
+      "gain": 0.92,
+      "pan": 0.1,
+      "choke_group": 2,
+      "synth_fallback": "chord2"
+    }
+  ],
+  "backing_kit": [
+    {
+      "slot": 16,
+      "name": "BASS F",
+      "sample": "kits/bass_f.wav",
+      "gain": 0.95,
+      "pan": 0.0,
+      "choke_group": 3,
+      "synth_fallback": "bass"
+    },
+    {
+      "slot": 17,
+      "name": "BASS Db",
+      "sample": "kits/bass_db.wav",
+      "gain": 0.95,
+      "pan": 0.0,
+      "choke_group": 3,
+      "synth_fallback": "bass"
+    },
+    {
+      "slot": 18,
+      "name": "BASS Eb",
+      "sample": "kits/bass_eb.wav",
+      "gain": 0.95,
+      "pan": 0.0,
+      "choke_group": 3,
+      "synth_fallback": "bass"
+    },
+    {
+      "slot": 19,
+      "name": "BASS C",
+      "sample": "kits/bass_c.wav",
+      "gain": 0.95,
+      "pan": 0.0,
+      "choke_group": 3,
+      "synth_fallback": "bass"
+    },
+    {
+      "slot": 20,
+      "name": "FRENCH HSE",
+      "sample": "kits/bg_french_house_122.wav",
+      "gain": 0.95,
+      "pan": 0.0,
+      "choke_group": 4,
+      "synth_fallback": "chord1"
+    },
+    {
+      "slot": 21,
+      "name": "SYNTHWAVE",
+      "sample": "kits/bg_synthwave_110.wav",
+      "gain": 0.95,
+      "pan": 0.0,
+      "choke_group": 4,
+      "synth_fallback": "chord2"
+    },
+    {
+      "slot": 22,
+      "name": "UK GARAGE",
+      "sample": "kits/bg_garage_130.wav",
+      "gain": 0.95,
+      "pan": 0.0,
+      "choke_group": 4,
+      "synth_fallback": "chord1"
+    },
+    {
+      "slot": 23,
+      "name": "DARK TRAP",
+      "sample": "kits/bg_trap_fm_140.wav",
+      "gain": 0.95,
+      "pan": 0.0,
+      "choke_group": 4,
+      "synth_fallback": "chord2"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "mg-hw-01-french-house",
+      "title": "FRENCH HOUSE 4x4 (2 PADS)",
+      "subtitle": "909 Kick & Clap over filtered disco chords",
+      "tip": "Just 2 pads! Drive P1 909 Kick every beat & layer P6 Clap on 2 & 4.",
+      "tier": 1,
+      "mode": "beat_highway",
+      "genre": "HOUSE",
+      "bpm": 122,
+      "bars": 4,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 1.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 1.0,
+          "pad": 5,
+          "vel": 114
+        },
+        {
+          "beat": 2.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 3.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 3.0,
+          "pad": 5,
+          "vel": 116
+        },
+        {
+          "beat": 4.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 5.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 5.0,
+          "pad": 5,
+          "vel": 114
+        },
+        {
+          "beat": 6.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 7.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 7.0,
+          "pad": 5,
+          "vel": 116
+        },
+        {
+          "beat": 8.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 9.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 9.0,
+          "pad": 5,
+          "vel": 114
+        },
+        {
+          "beat": 10.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 11.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 11.0,
+          "pad": 5,
+          "vel": 116
+        },
+        {
+          "beat": 12.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 13.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 13.0,
+          "pad": 5,
+          "vel": 114
+        },
+        {
+          "beat": 14.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 15.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 15.0,
+          "pad": 5,
+          "vel": 116
+        },
+        {
+          "beat": 15.5,
+          "pad": 5,
+          "vel": 108
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 20,
+          "vel": 108
+        },
+        {
+          "beat": 8.0,
+          "slot": 20,
+          "vel": 108
+        }
+      ]
+    },
+    {
+      "id": "mg-hw-02-synthwave",
+      "title": "80S SYNTHWAVE (3 PADS)",
+      "subtitle": "Driving 8th hats & big 909 snare over arps",
+      "tip": "Feel the 80s Outrun pulse! Steady P3 hats + big 909 Snare on 2 & 4.",
+      "tier": 2,
+      "mode": "beat_highway",
+      "genre": "SYNTHWAVE",
+      "bpm": 110,
+      "bars": 4,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 0.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 0.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 1.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 1.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 1.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 2.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 2.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 2.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 3.0,
+          "pad": 1,
+          "vel": 120
+        },
+        {
+          "beat": 3.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 3.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 4.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 4.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 4.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 5.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 5.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 5.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 6.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 6.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 6.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 7.0,
+          "pad": 1,
+          "vel": 120
+        },
+        {
+          "beat": 7.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 7.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 8.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 8.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 8.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 9.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 9.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 9.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 10.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 10.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 10.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 11.0,
+          "pad": 1,
+          "vel": 120
+        },
+        {
+          "beat": 11.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 11.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 12.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 12.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 12.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 13.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 13.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 13.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 14.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 14.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 14.5,
+          "pad": 0,
+          "vel": 114
+        },
+        {
+          "beat": 14.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 15.0,
+          "pad": 1,
+          "vel": 120
+        },
+        {
+          "beat": 15.0,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 15.5,
+          "pad": 1,
+          "vel": 112
+        },
+        {
+          "beat": 15.5,
+          "pad": 2,
+          "vel": 74
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 21,
+          "vel": 108
+        },
+        {
+          "beat": 8.0,
+          "slot": 21,
+          "vel": 108
+        }
+      ]
+    },
+    {
+      "id": "mg-hw-03-uk-garage",
+      "title": "UK GARAGE 2-STEP (3 PADS)",
+      "subtitle": "Bouncy skip-beat kick & offbeat hats",
+      "tip": "UK Garage skips beat 3 kick and hits 2.5 instead! Press LOOP to master.",
+      "tier": 2,
+      "mode": "beat_highway",
+      "genre": "UK GARAGE",
+      "bpm": 130,
+      "bars": 4,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 0.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 1.0,
+          "pad": 1,
+          "vel": 116
+        },
+        {
+          "beat": 1.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 2.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 2.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 3.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 3.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 3.5,
+          "pad": 2,
+          "vel": 86
+        },
+        {
+          "beat": 4.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 4.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 5.0,
+          "pad": 1,
+          "vel": 116
+        },
+        {
+          "beat": 5.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 6.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 6.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 7.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 7.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 7.5,
+          "pad": 2,
+          "vel": 86
+        },
+        {
+          "beat": 8.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 8.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 9.0,
+          "pad": 1,
+          "vel": 116
+        },
+        {
+          "beat": 9.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 10.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 10.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 11.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 11.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 11.5,
+          "pad": 2,
+          "vel": 86
+        },
+        {
+          "beat": 12.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 12.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 13.0,
+          "pad": 1,
+          "vel": 116
+        },
+        {
+          "beat": 13.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 13.75,
+          "pad": 1,
+          "vel": 96
+        },
+        {
+          "beat": 14.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 14.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 15.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 15.5,
+          "pad": 2,
+          "vel": 96
+        },
+        {
+          "beat": 15.5,
+          "pad": 3,
+          "vel": 92
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 22,
+          "vel": 108
+        },
+        {
+          "beat": 8.0,
+          "slot": 22,
+          "vel": 108
+        }
+      ]
+    },
+    {
+      "id": "mg-hw-04-808-trap",
+      "title": "MODERN 808 TRAP (4 PADS)",
+      "subtitle": "F-minor 808 Sub, half-time Clap & hat roll",
+      "tip": "Slam P5 808 Sub with P6 Clap on beat 3! Watch the Bar-4 hat roll.",
+      "tier": 3,
+      "mode": "beat_highway",
+      "genre": "TRAP",
+      "bpm": 140,
+      "bars": 4,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 0.0,
+          "pad": 4,
+          "vel": 124
+        },
+        {
+          "beat": 0.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 1.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 1.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 1.5,
+          "pad": 4,
+          "vel": 114
+        },
+        {
+          "beat": 2.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 2.0,
+          "pad": 5,
+          "vel": 120
+        },
+        {
+          "beat": 2.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 2.75,
+          "pad": 4,
+          "vel": 112
+        },
+        {
+          "beat": 3.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 3.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 4.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 4.0,
+          "pad": 4,
+          "vel": 124
+        },
+        {
+          "beat": 4.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 5.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 5.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 5.5,
+          "pad": 4,
+          "vel": 114
+        },
+        {
+          "beat": 6.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 6.0,
+          "pad": 5,
+          "vel": 120
+        },
+        {
+          "beat": 6.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 6.75,
+          "pad": 4,
+          "vel": 112
+        },
+        {
+          "beat": 7.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 7.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 8.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 8.0,
+          "pad": 4,
+          "vel": 124
+        },
+        {
+          "beat": 8.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 9.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 9.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 9.5,
+          "pad": 4,
+          "vel": 114
+        },
+        {
+          "beat": 10.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 10.0,
+          "pad": 5,
+          "vel": 120
+        },
+        {
+          "beat": 10.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 10.75,
+          "pad": 4,
+          "vel": 112
+        },
+        {
+          "beat": 11.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 11.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 12.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 12.0,
+          "pad": 4,
+          "vel": 124
+        },
+        {
+          "beat": 12.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 13.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 13.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 13.5,
+          "pad": 4,
+          "vel": 114
+        },
+        {
+          "beat": 14.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 14.0,
+          "pad": 5,
+          "vel": 120
+        },
+        {
+          "beat": 14.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 15.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 15.25,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 15.5,
+          "pad": 2,
+          "vel": 74
+        },
+        {
+          "beat": 15.5,
+          "pad": 4,
+          "vel": 118
+        },
+        {
+          "beat": 15.75,
+          "pad": 2,
+          "vel": 92
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 23,
+          "vel": 110
+        },
+        {
+          "beat": 8.0,
+          "slot": 23,
+          "vel": 110
+        }
+      ]
+    },
+    {
+      "id": "mg-hw-05-electro-funk",
+      "title": "ELECTRO FUNK (4 PADS)",
+      "subtitle": "Syncopated 909 break + offbeat Open Hat",
+      "tip": "Full 4-pad pocket over French disco bass. Press LOOP for tricky bars!",
+      "tier": 4,
+      "mode": "beat_highway",
+      "genre": "FUNK",
+      "bpm": 122,
+      "bars": 4,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 0.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 0.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 1.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 1.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 1.5,
+          "pad": 0,
+          "vel": 112
+        },
+        {
+          "beat": 1.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 2.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 2.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 2.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 3.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 3.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 3.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 3.5,
+          "pad": 3,
+          "vel": 92
+        },
+        {
+          "beat": 4.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 4.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 4.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 5.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 5.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 5.5,
+          "pad": 0,
+          "vel": 112
+        },
+        {
+          "beat": 5.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 6.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 6.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 6.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 7.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 7.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 7.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 7.5,
+          "pad": 3,
+          "vel": 92
+        },
+        {
+          "beat": 8.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 8.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 8.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 9.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 9.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 9.5,
+          "pad": 0,
+          "vel": 112
+        },
+        {
+          "beat": 9.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 10.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 10.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 10.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 11.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 11.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 11.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 11.5,
+          "pad": 3,
+          "vel": 92
+        },
+        {
+          "beat": 12.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 12.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 12.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 13.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 13.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 13.5,
+          "pad": 0,
+          "vel": 112
+        },
+        {
+          "beat": 13.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 14.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 14.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 14.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 15.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 15.0,
+          "pad": 2,
+          "vel": 94
+        },
+        {
+          "beat": 15.5,
+          "pad": 2,
+          "vel": 76
+        },
+        {
+          "beat": 15.5,
+          "pad": 3,
+          "vel": 92
+        },
+        {
+          "beat": 15.75,
+          "pad": 1,
+          "vel": 108
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 20,
+          "vel": 106
+        },
+        {
+          "beat": 8.0,
+          "slot": 20,
+          "vel": 106
+        }
+      ]
+    },
+    {
+      "id": "mg-bld-01-french-house",
+      "title": "BUILD: FRENCH HOUSE",
+      "subtitle": "Layer 909 Kick, Snare, Offbeat Hat & Juno",
+      "tip": "Build a 4-on-the-floor disco banger layer by layer, then Live Mute Jam!",
+      "tier": 1,
+      "mode": "layer_builder",
+      "sample_first": false,
+      "bpm": 122,
+      "bars": 2,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 0.0,
+          "pad": 12,
+          "vel": 104
+        },
+        {
+          "beat": 0.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 1.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 1.0,
+          "pad": 1,
+          "vel": 114
+        },
+        {
+          "beat": 1.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 2.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 2.0,
+          "pad": 13,
+          "vel": 104
+        },
+        {
+          "beat": 2.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 3.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 3.0,
+          "pad": 1,
+          "vel": 114
+        },
+        {
+          "beat": 3.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 4.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 4.0,
+          "pad": 14,
+          "vel": 104
+        },
+        {
+          "beat": 4.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 5.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 5.0,
+          "pad": 1,
+          "vel": 114
+        },
+        {
+          "beat": 5.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 6.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 6.0,
+          "pad": 15,
+          "vel": 104
+        },
+        {
+          "beat": 6.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 7.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 7.0,
+          "pad": 1,
+          "vel": 114
+        },
+        {
+          "beat": 7.5,
+          "pad": 2,
+          "vel": 92
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 16,
+          "vel": 94
+        },
+        {
+          "beat": 2.0,
+          "slot": 17,
+          "vel": 94
+        },
+        {
+          "beat": 4.0,
+          "slot": 18,
+          "vel": 94
+        },
+        {
+          "beat": 6.0,
+          "slot": 19,
+          "vel": 94
+        }
+      ]
+    },
+    {
+      "id": "mg-bld-02-synthwave",
+      "title": "BUILD: 80S SYNTHWAVE",
+      "subtitle": "Chords-first Juno progression + retro 909",
+      "tip": "Lay down the 4 Juno chords (P13-P16) first, then add big 80s drums!",
+      "tier": 2,
+      "mode": "layer_builder",
+      "sample_first": true,
+      "bpm": 110,
+      "bars": 2,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 0.0,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 0.0,
+          "pad": 12,
+          "vel": 106
+        },
+        {
+          "beat": 0.5,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 1.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 1.0,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 1.5,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 2.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 2.0,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 2.0,
+          "pad": 13,
+          "vel": 106
+        },
+        {
+          "beat": 2.5,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 2.5,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 3.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 3.0,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 3.5,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 4.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 4.0,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 4.0,
+          "pad": 14,
+          "vel": 106
+        },
+        {
+          "beat": 4.5,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 5.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 5.0,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 5.5,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 6.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 6.0,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 6.0,
+          "pad": 15,
+          "vel": 106
+        },
+        {
+          "beat": 6.5,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 6.5,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 7.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 7.0,
+          "pad": 2,
+          "vel": 88
+        },
+        {
+          "beat": 7.5,
+          "pad": 2,
+          "vel": 88
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 16,
+          "vel": 92
+        },
+        {
+          "beat": 2.0,
+          "slot": 17,
+          "vel": 92
+        },
+        {
+          "beat": 4.0,
+          "slot": 18,
+          "vel": 92
+        },
+        {
+          "beat": 6.0,
+          "slot": 19,
+          "vel": 92
+        }
+      ]
+    },
+    {
+      "id": "mg-bld-03-trap-drop",
+      "title": "BUILD: 808 TRAP DROP",
+      "subtitle": "Half-time Trap kick, snare, hats & synths",
+      "tip": "Half-time pocket: Snare on beat 3, fast hats on top, dark Juno chords!",
+      "tier": 3,
+      "mode": "layer_builder",
+      "sample_first": false,
+      "bpm": 136,
+      "bars": 2,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 0.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 0.0,
+          "pad": 12,
+          "vel": 104
+        },
+        {
+          "beat": 0.5,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 1.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 1.5,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 1.5,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 2.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 2.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 2.5,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 3.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 3.5,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 4.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 4.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 4.0,
+          "pad": 13,
+          "vel": 104
+        },
+        {
+          "beat": 4.5,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 5.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 5.5,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 5.5,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 6.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 6.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 6.5,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 7.0,
+          "pad": 0,
+          "vel": 122
+        },
+        {
+          "beat": 7.0,
+          "pad": 2,
+          "vel": 90
+        },
+        {
+          "beat": 7.5,
+          "pad": 2,
+          "vel": 90
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 16,
+          "vel": 96
+        },
+        {
+          "beat": 4.0,
+          "slot": 17,
+          "vel": 96
+        }
+      ]
+    },
+    {
+      "id": "mg-ear-01-synthwave",
+      "title": "CASE 1: SYNTHWAVE DRIVE",
+      "subtitle": "Mimic the 2-pad 80s kick/snare by ear",
+      "tip": "Listen to the bar-2 double kick! Tap along freely, then B3 MY TURN.",
+      "tier": 1,
+      "mode": "ear_echo",
+      "bpm": 110,
+      "bars": 2,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 1.0,
+          "pad": 1,
+          "vel": 116
+        },
+        {
+          "beat": 2.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 3.0,
+          "pad": 1,
+          "vel": 116
+        },
+        {
+          "beat": 4.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 5.0,
+          "pad": 1,
+          "vel": 116
+        },
+        {
+          "beat": 6.0,
+          "pad": 0,
+          "vel": 118
+        },
+        {
+          "beat": 6.5,
+          "pad": 0,
+          "vel": 114
+        },
+        {
+          "beat": 7.0,
+          "pad": 1,
+          "vel": 118
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 21,
+          "vel": 100
+        }
+      ]
+    },
+    {
+      "id": "mg-ear-02-uk-garage",
+      "title": "CASE 2: UK GARAGE 2-STEP",
+      "subtitle": "Crack the 3-pad skip-beat groove by ear",
+      "tip": "Notice the hats hit on the offbeats & kick skips beat 3! B2 for hints.",
+      "tier": 2,
+      "mode": "ear_echo",
+      "bpm": 130,
+      "bars": 2,
+      "count_in_beats": 4,
+      "notes": [
+        {
+          "beat": 0.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 0.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 1.0,
+          "pad": 1,
+          "vel": 116
+        },
+        {
+          "beat": 1.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 2.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 3.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 3.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 4.0,
+          "pad": 0,
+          "vel": 120
+        },
+        {
+          "beat": 4.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 5.0,
+          "pad": 1,
+          "vel": 116
+        },
+        {
+          "beat": 5.5,
+          "pad": 2,
+          "vel": 92
+        },
+        {
+          "beat": 6.5,
+          "pad": 0,
+          "vel": 116
+        },
+        {
+          "beat": 7.0,
+          "pad": 1,
+          "vel": 118
+        },
+        {
+          "beat": 7.5,
+          "pad": 2,
+          "vel": 92
+        }
+      ],
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 22,
+          "vel": 100
+        }
+      ]
+    },
+    {
+      "id": "mg-knob-01-french-filter",
+      "title": "LAB 1: FRENCH FILTER",
+      "subtitle": "Daft-style LPF sweep & resonant disco peak",
+      "tip": "Explore LPF + Resonance in Sandbox, then match the club sweep by ear!",
+      "tier": 1,
+      "mode": "knob_lab",
+      "bpm": 122,
+      "bars": 2,
+      "count_in_beats": 0,
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 0,
+          "vel": 100
+        },
+        {
+          "beat": 0.0,
+          "slot": 20,
+          "vel": 108
+        },
+        {
+          "beat": 1.0,
+          "slot": 0,
+          "vel": 96
+        },
+        {
+          "beat": 1.0,
+          "slot": 5,
+          "vel": 92
+        },
+        {
+          "beat": 2.0,
+          "slot": 0,
+          "vel": 98
+        },
+        {
+          "beat": 3.0,
+          "slot": 0,
+          "vel": 96
+        },
+        {
+          "beat": 3.0,
+          "slot": 5,
+          "vel": 94
+        },
+        {
+          "beat": 4.0,
+          "slot": 0,
+          "vel": 100
+        },
+        {
+          "beat": 5.0,
+          "slot": 0,
+          "vel": 96
+        },
+        {
+          "beat": 5.0,
+          "slot": 5,
+          "vel": 92
+        },
+        {
+          "beat": 6.0,
+          "slot": 0,
+          "vel": 98
+        },
+        {
+          "beat": 7.0,
+          "slot": 0,
+          "vel": 96
+        },
+        {
+          "beat": 7.0,
+          "slot": 5,
+          "vel": 94
+        }
+      ],
+      "targets": [
+        {
+          "label": "FILTERED DISCO INTRO",
+          "cue": "Muffle the highs with K1 LPF!",
+          "knob": "k1",
+          "fx": "lpf",
+          "target": 0.28,
+          "tol": 0.11,
+          "hold": 0.8,
+          "init_lpf": 0.92,
+          "init_reso": 0.25
+        },
+        {
+          "label": "BRIGHT CLUB DROP",
+          "cue": "Open K1 LPF wide & add K2 Reso!",
+          "knob": "k1",
+          "fx": "lpf",
+          "target": 0.86,
+          "knob2": "k2",
+          "fx2": "reso",
+          "target2": 0.62,
+          "tol": 0.12,
+          "hold": 0.8,
+          "init_lpf": 0.3,
+          "init_reso": 0.15
+        }
+      ]
+    },
+    {
+      "id": "mg-knob-02-synthwave-gate",
+      "title": "LAB 2: 80S GATE CHOP",
+      "subtitle": "Rhythmic stereo slicer & HPF tension",
+      "tip": "Chop the Synthwave arpeggio into a trance gate, then thin the lows!",
+      "tier": 2,
+      "mode": "knob_lab",
+      "bpm": 110,
+      "bars": 2,
+      "count_in_beats": 0,
+      "backing": [
+        {
+          "beat": 0.0,
+          "slot": 0,
+          "vel": 100
+        },
+        {
+          "beat": 0.0,
+          "slot": 21,
+          "vel": 108
+        },
+        {
+          "beat": 1.0,
+          "slot": 1,
+          "vel": 96
+        },
+        {
+          "beat": 2.0,
+          "slot": 0,
+          "vel": 98
+        },
+        {
+          "beat": 3.0,
+          "slot": 1,
+          "vel": 96
+        },
+        {
+          "beat": 4.0,
+          "slot": 0,
+          "vel": 100
+        },
+        {
+          "beat": 5.0,
+          "slot": 1,
+          "vel": 96
+        },
+        {
+          "beat": 6.0,
+          "slot": 0,
+          "vel": 98
+        },
+        {
+          "beat": 7.0,
+          "slot": 1,
+          "vel": 96
+        }
+      ],
+      "targets": [
+        {
+          "label": "DEEP TRANCE GATE",
+          "cue": "Push K2 Gate Depth high to chop!",
+          "knob": "k2",
+          "fx": "gate_depth",
+          "target": 0.82,
+          "tol": 0.11,
+          "hold": 0.8,
+          "init_gate_rate": 0.6,
+          "init_gate_depth": 0.1
+        },
+        {
+          "label": "RADIO HPF BREAK",
+          "cue": "Sweep K3 HPF up to thin the bass!",
+          "knob": "k3",
+          "fx": "hpf",
+          "target": 0.64,
+          "tol": 0.11,
+          "hold": 0.8,
+          "init_hpf": 0.05,
+          "init_gate_depth": 0.0
+        }
+      ]
+    }
+  ]
+}
