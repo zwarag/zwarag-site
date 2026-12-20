@@ -1,9 +1,9 @@
 ---
 import Personal from '../components/Personal.astro'
 ---
-<Personal title="Privacy · zwarag" description="Check your browser’s privacy signals and see what I count on zwarag.com.">
+<Personal title="Privacy & Imprint · zwarag" description="Check your browser’s privacy signals, see what I count on zwarag.com and find my contact details.">
   <article>
-    <h1>Privacy</h1>
+    <h1>Privacy &amp; Imprint</h1>
     <p class="lead">I run my own analytics to see which projects people enjoy. No analytics cookies or cross-site tracking.</p>
 
     <section aria-labelledby="signals">
@@ -27,10 +27,19 @@ import Personal from '../components/Personal.astro'
     </details>
     <details>
       <summary>Your rights</summary>
-      <p>I’m Harrys Kavan, the data controller in St. Pölten, Austria. I rely on my legitimate interest in improving and securing this site (GDPR Art. 6(1)(f)).</p>
+      <p>I rely on my legitimate interest in improving and securing this site (GDPR Art. 6(1)(f)).</p>
       <p>You can object at any time. I generally can’t link visits to you. Where I can, you may request access, correction, deletion or restriction. You can also complain to the Austrian Data Protection Authority or your local regulator.</p>
     </details>
-    <p>Questions about privacy? Email <a href="mailto:privacy@kavan.at">privacy@kavan.at</a> or reach me on <a href="https://x.com/zwarag">X</a> or <a href="https://www.linkedin.com/in/harrys-kavan-1100ab98/">LinkedIn</a>.</p>
+
+    <section aria-labelledby="imprint">
+      <h2 id="imprint">Imprint</h2>
+      <p>Personal website for sharing independent projects.</p>
+      <address>
+        <strong>Harrys Kavan</strong> · Site owner and data controller<br />
+        St. Pölten, Austria<br />
+        <a href="mailto:privacy@kavan.at">privacy@kavan.at</a> · <a href="https://x.com/zwarag">X</a> · <a href="https://www.linkedin.com/in/harrys-kavan-1100ab98/">LinkedIn</a>
+      </address>
+    </section>
   </article>
 
 <script is:inline>
@@ -49,11 +58,13 @@ import Personal from '../components/Personal.astro'
 
 <style>
   article { margin: clamp(36px, 7vw, 88px) auto; max-width: 37em; font-size: clamp(17px, 2vw, 19px); line-height: 1.6 }
-  article h1 { font-size: clamp(52px, 8vw, 84px) }
+  article h1 { font-size: clamp(32px, 10vw, 80px) }
   article h2 { font-size: 1.6em }
   .lead { font: 440 1.38em/1.35 var(--book) }
   article p { margin: 1em 0 }
-  section { margin: 1.8em 0; padding-left: 1em; border-left: 3px solid var(--copper) }
+  section[aria-labelledby="signals"] { margin: 1.8em 0; padding-left: 1em; border-left: 3px solid var(--copper) }
+  section[aria-labelledby="imprint"] { border-top: 1px solid var(--rule); padding-top: 1.5em }
+  address { font-style: normal }
   dl { margin: .7em 0 }
   dl div { display: flex; justify-content: space-between; gap: .75em; padding: .18em 0 }
   dd { margin: 0; font-weight: 600; text-align: right }
