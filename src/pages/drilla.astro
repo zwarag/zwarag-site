@@ -18,7 +18,7 @@ const download = `${repo}/releases/latest/download/mpc-drilla.zip`
     <meta name="author" content="Harrys Kavan" />
     <meta name="theme-color" content="#07081e" />
     <link rel="canonical" href={url} />
-    <link rel="icon" href="/drilla/harrys.png" />
+    <link rel="icon" href="/drilla/mark.png" />
     <link rel="preload" as="font" type="font/woff2" href="/drilla/space-grotesk.woff2" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -27,15 +27,20 @@ const download = `${repo}/releases/latest/download/mpc-drilla.zip`
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@zwarag" />
   </head>
-  <body>
+  <body id="top">
     <header>
-      <a href="/" class="author"><img src="/drilla/harrys.png" width="42" height="42" alt="" />Harrys Kavan</a>
-      <nav aria-label="Drilla"><a href="#game">The game</a><a href="#install">How to install</a><a href="https://x.com/zwarag">@zwarag ↗</a></nav>
+      <span class="dock" aria-hidden="true"></span>
+      <nav aria-label="Drilla">
+        <a href="/">← Zwarag</a>
+        <a href="#game">The game</a>
+        <a href="#install">How to install</a>
+        <a href="https://x.com/zwarag">@zwarag ↗</a>
+      </nav>
     </header>
     <main>
       <section class="hero" aria-label="MPC Drilla">
         <div class="pitch">
-          <h1><img src="/drilla/title.png" alt="MPC Drilla" width="407" height="62" fetchpriority="high" /></h1>
+          <h1><a href="#top" class="brand"><img src="/drilla/title.png" alt="MPC Drilla" width="407" height="62" fetchpriority="high" /></a></h1>
           <h2>Welcome to the<br /><em>M</em>ediocre <em>P</em>roducers <em>C</em>lub.</h2>
           <p>I bought a drum machine. Turns out I’m terrible at finger drumming. So I made a game to teach myself.</p>
           <div class="actions">
@@ -97,5 +102,43 @@ const download = `${repo}/releases/latest/download/mpc-drilla.zip`
       <p>Forked from <a href="https://github.com/mattaereal/mpc-quest">MPC Quest</a> © 2026 MPC Quest Contributors · <a href="/drilla/game/license.txt">MIT license</a></p>
       <p>Sounds synthesized with <a href={`${repo}/blob/main/tools/gen_genre_packs.py`}>Drilla’s kit generator</a>. <a href="/drilla/game/cartridges/01-day-one-beats/LICENSE.txt">Kit credits</a> · <a href="/drilla/font-license.txt">Space Grotesk license</a></p>
     </footer>
+    <script>
+      const heading = document.querySelector('h1')!
+      const brand = heading.querySelector('a')!
+      const header = document.querySelector('header')!
+      const dock = header.querySelector('.dock')!
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+
+      // Measure the two reserved spaces, not the logo moving between them.
+      let moveLogo: () => void
+      function measure() {
+        const from = heading.getBoundingClientRect()
+        const to = dock.getBoundingClientRect()
+        const distance = from.top + scrollY - to.top
+        const scale = to.width / from.width
+        // Finish shrinking before the logo reaches the links on narrow screens.
+        const clearance = header.querySelector('nav')!.getBoundingClientRect().bottom + 4 - to.top
+        brand.style.width = `${from.width}px`
+        let last = -1
+        moveLogo = () => {
+          let remaining = Math.max(0, distance - Math.max(0, scrollY))
+          if (reduced.matches && remaining < clearance) remaining = 0
+          if (remaining === last) return
+          last = remaining
+          const hero = reduced.matches ? Number(remaining > 0) : Math.max(0, (remaining - clearance) / (distance - clearance))
+          const x = to.left + (from.left - to.left) * hero
+          brand.style.transform = `translate(${x}px, ${to.top + remaining}px) scale(${scale + (1 - scale) * hero})`
+          header.classList.toggle('docked', remaining === 0)
+        }
+        moveLogo()
+      }
+      const resize = new ResizeObserver(measure)
+      resize.observe(heading.parentElement!)
+      resize.observe(document.querySelector('.hero')!)
+      resize.observe(header)
+      measure()
+      window.addEventListener('scroll', () => moveLogo())
+      reduced.addEventListener('change', measure)
+    </script>
   </body>
 </html>

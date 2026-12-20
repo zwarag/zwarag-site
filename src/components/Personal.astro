@@ -1,0 +1,74 @@
+---
+interface Props {
+  title: string
+  description: string
+}
+const { title, description } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/img/pass.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader.woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/img/valley.jpg', Astro.site)} />
+    <meta property="og:image:alt" content="A dwarf in a red cloak looking out over a mountain pass at sunset." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@zwarag" />
+    <meta name="theme-color" content="#f9f6ec" />
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="/"><img alt="" src="/img/pass.svg" width="48" height="38" />Zwarag</a>
+      <nav>
+        <a href="https://github.com/zwarag">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://x.com/zwarag">Follow on X <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer>Harrys Kavan <a href="https://www.kavan.at/">Professional profile <span aria-hidden="true">↗</span></a></footer>
+  </body>
+</html>
+<style is:global>
+  @font-face { font-family: Newsreader; src: url(/fonts/newsreader.woff2) format('woff2'); font-weight: 200 800; font-display: swap }
+  @font-face { font-family: Source; src: url(/fonts/source-sans-3.woff2) format('woff2'); font-weight: 200 900; font-display: swap }
+  body {
+    --ink: #1b392f;
+    --copper: #99411f;
+    --rule: #cec6b1;
+    --book: Newsreader, Georgia, serif;
+    margin: auto;
+    width: min(88%, 1120px);
+    color: #404b41;
+    background: #f9f6ec;
+    font: 430 18px/1.5 Source, sans-serif;
+  }
+  header, footer, nav, .wordmark { display: flex; align-items: center; justify-content: space-between }
+  header, footer { padding-block: 26px; font-size: 16px }
+  header { border-bottom: 1px solid var(--rule) }
+  footer { border-top: 1px solid var(--rule); color: #5e6357; font-size: 15px }
+  nav { gap: clamp(14px, 3vw, 36px) }
+  .wordmark { font: 660 32px/1 var(--book); letter-spacing: -.05em; gap: 11px; padding-top: 4px }
+  .wordmark img { margin-top: -6px }
+  a { color: var(--ink); text-decoration: none; font-weight: 590 }
+  a:hover, a span[aria-hidden] { color: var(--copper) }
+  a:focus-visible { outline: 2px solid var(--copper); outline-offset: 6px }
+  h1, h2, h3 { margin: 0; color: var(--ink); font: 560 1em/1.04 var(--book); letter-spacing: -.045em; text-wrap: balance }
+  p { margin: 0; text-wrap: pretty }
+  .story-link { display: inline-block; font-weight: 650; color: var(--copper); text-underline-offset: .26em }
+  .story-link:hover, a:hover .story-link { text-decoration: underline; text-decoration-thickness: 1px }
+  @media (max-width: 600px) {
+    header, footer { font-size: 14px; padding-block: 20px }
+    .wordmark { font-size: 24px; gap: 6px }
+    .wordmark img { width: 34px; height: auto }
+  }
+  @media (max-width: 380px) { nav span { display: none } }
+</style>

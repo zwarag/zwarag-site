@@ -24,16 +24,15 @@ button:disabled, select:disabled { cursor: wait }
 svg { display: block; width: 1.3em; height: 1.3em; flex: none }
 svg:not([fill]) { stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round }
 img { image-rendering: pixelated }
-header, nav, header button, .author, footer, footer a, .rail, .mix, .rail h2, .hint, .transport, .selector, .selector label, .grades { display: flex; align-items: center }
+header, nav, header button, footer, footer a, .rail, .mix, .rail h2, .hint, .transport, .selector, .selector label, .grades { display: flex; align-items: center }
 header { justify-content: space-between; width: min(91%, 1300px); margin: 0 auto; padding: 24px 0 0; font-weight: 700 }
-.author { font-size: 19px; gap: 12px; letter-spacing: -.5px }
-.author img { filter: drop-shadow(0 3px #03031e); transform: translateY(-2px) }
+.back { font-size: 19px; letter-spacing: -.5px }
 nav { gap: 32px; font-size: 15px }
 nav svg { margin-right: 9px }
 nav button { min-height: 44px }
 nav span { white-space: pre }
 [data-dialog=download] { border-radius: 9px; border: 1px solid #5ae6ef; padding: 0 17px; color: var(--cyan); background: #101935a8; box-shadow: inset 0 0 12px #00d9ff0a,0 0 14px #00d9ff0d }
-.author:hover, nav button:hover, footer :is(a,button):hover, .mix button:hover, .selector button:hover { color: var(--cyan) }
+.back:hover, nav button:hover, footer :is(a,button):hover, .mix button:hover, .selector button:hover { color: var(--cyan) }
 [data-dialog=download]:hover { color: #0c1932; background: var(--cyan) }
 main { width: 100%; text-align: center; margin: auto; padding: clamp(20px, 3.3vh, 48px) 0 12px }
 h1 { margin: 0 auto; width: min(570px, 62vh, 80vw); filter: drop-shadow(0 6px 16px #30136f) }
@@ -142,8 +141,7 @@ dialog code, dialog kbd { font: 600 .88em var(--mono); color: white; background:
 @media (max-width: 750px) and (orientation:portrait), (max-width: 580px) {
   body::before { background-size: max(160%, 860px) 735px }
   header { width: 93%; padding-top: 10px }
-  .author { font-size: 14px; gap: 5px }
-  .author img { width: 28px; height: 28px }
+  .back { font-size: 14px }
   nav { gap: 13px; font-size: 13px }
   nav svg { margin-right: 5px }
   nav button { min-height: 38px }
@@ -183,7 +181,7 @@ dialog code, dialog kbd { font: 600 .88em var(--mono); color: white; background:
 }
 @media (max-width: 360px) {
   nav { gap: 8px; font-size: 12px }
-  .author { font-size: 13px }
+  .back { font-size: 13px }
   footer { gap: 9px }
   .panel { gap: 9px }
 }

@@ -11,6 +11,8 @@
   --pink: #ff79b5;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --sky: clamp(800px, 100svh, 990px);
+  --bar: 74px;
+  scroll-padding-top: var(--bar);
 }
 body {
   color: #faf8ff; background: #07081e; margin: 0;
@@ -22,12 +24,21 @@ body::before {
     url(/drilla/night.png) center bottom / max(1200px,100%) 109% no-repeat;
   image-rendering: pixelated;
 }
-header, main, footer { width: min(91%, 1140px); margin: 0 auto }
-header, nav, .author, .actions, .cta, .transport, .label, .club { display: flex; align-items: center }
-header { height: 85px; justify-content: space-between; font-size: 16px; font-weight: 700 }
+main, footer { width: min(91%, 1140px); margin: 0 auto }
+header, nav, .actions, .cta, .transport, .label, .club { display: flex; align-items: center }
+header {
+  position: sticky; top: 0; z-index: 1;
+  padding-inline: max(4.5%, (100% - 1140px) / 2);
+  height: var(--bar); justify-content: space-between;
+}
+.docked { background: #07081ef5; box-shadow: 0 1px #38325c }
+.dock { width: min(30vw, 222px); aspect-ratio: 407 / 62 }
 nav { gap: 35px; font-size: 15px }
 nav a:last-child { color: var(--cyan) }
-.author { gap: 12px; font-size: 19px }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+  .brand img { view-transition-name: drilla-logo }
+}
 a { color: var(--cyan); text-underline-offset: .22em; font-weight: 700 }
 a:hover { color: white }
 header a, :where(.actions) a, .cta, .transport a { color: inherit; text-decoration: none }
@@ -35,10 +46,12 @@ header a:hover, .transport a:hover { color: var(--pink) }
 :focus-visible { outline: 3px solid white; outline-offset: 4px }
 img:not(.club img), video { image-rendering: pixelated; display: block }
 .hero, .row { display: grid; grid-template-columns: 1.08fr 1fr; gap: 7%; align-items: center }
-.hero { min-height: calc(var(--sky) - 85px); padding: 46px 0 104px }
+.hero { min-height: calc(var(--sky) - var(--bar)); padding: 46px 0 104px }
 .pitch { text-shadow: 0 2px 6px #050520, 0 1px 22px #09082b }
-h1 { margin: 0 0 35px }
-h1 img { width: 103%; height: auto; margin-left: -3% }
+h1 { width: 103%; margin: 0 0 35px -3%; aspect-ratio: 407 / 62 }
+.brand { display: block }
+.brand[style] { position: fixed; top: 0; left: 0; z-index: 2; transform-origin: top left }
+.brand img { width: 100%; height: auto }
 h2 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.09; letter-spacing: -.05em; margin: 12px 0 22px; text-wrap: balance }
 .pitch h2 { font-size: clamp(28px, 3.25vw, 44px) }
 em { color: var(--pink); font-style: normal }
@@ -103,16 +116,14 @@ footer a { color: #d6d5f3 }
   .transport button { padding: 0 10px; min-width: 64px }
 }
 @media (max-width: 840px) {
-  :root { --sky: 810px }
+  :root { --sky: 810px; --bar: 64px }
   body { font-size: 17px }
   body::before { background-size: 100% 100%, auto 100% }
   main, footer { width: min(90%, 545px) }
-  header { height: 68px }
   nav { gap: 20px; font-size: 14px }
   .hero, .row { display: flex; flex-direction: column; gap: 48px; align-items: stretch }
   .hero { text-align: center; min-height: auto; padding: 46px 0 60px }
-  h1 { margin: 0 auto 24px; max-width: 425px }
-  h1 img { width: 100%; margin: 0 }
+  h1 { width: 100%; margin: 0 auto 24px; max-width: 425px }
   .pitch h2 { font-size: clamp(23px, 6.7vw, 36px); margin-bottom: 14px }
   .pitch p { margin: auto; max-width: 23em }
   .actions { justify-content: center; margin: 24px 0 13px }
@@ -125,11 +136,15 @@ footer a { color: #d6d5f3 }
   .club { flex-direction: column; text-align: center; gap: 28px }
   .club img { width: 130px; height: 130px }
 }
+@media (max-width: 660px) {
+  nav a:nth-child(2), nav a:last-child { display: none }
+  .dock { width: min(38vw, 180px) }
+  nav { gap: 14px }
+}
 @media (max-width: 560px) {
-  header { height: 55px }
-  .author { font-size: 16px; gap: 6px }
-  .author img { width: 32px; height: 32px }
-  nav a:first-child, nav a:last-child, .actions a:last-child { display: none }
+  :root { --bar: 55px }
+  .actions a:last-child { display: none }
+  nav { font-size: clamp(12px, 3.5vw, 14px) }
   .hero { padding-top: 32px; gap: 34px }
   .pitch p { font-size: 17px }
   .cta { padding: 13px 18px; font-size: 16px }

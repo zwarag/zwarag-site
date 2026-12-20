@@ -17,7 +17,7 @@ const controls = [12, 8, 4, 0].flatMap(first => [0, 1, 2, 3].map(i => first + i)
     <meta name="author" content="Harrys Kavan" />
     <meta name="theme-color" content="#090925" />
     <link rel="canonical" href={new URL('/drilla/play/', Astro.site)} />
-    <link rel="icon" href="/drilla/harrys.png" />
+    <link rel="icon" href="/drilla/mark.png" />
     <link rel="preload" as="font" type="font/woff2" href="/drilla/space-grotesk.woff2" crossorigin />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -28,7 +28,7 @@ const controls = [12, 8, 4, 0].flatMap(first => [0, 1, 2, 3].map(i => first + i)
   </head>
   <body>
     <header>
-      <a href="/drilla/" class="author"><img src="/drilla/harrys.png" width="40" height="40" alt="" />MPC Drilla</a>
+      <a href="/drilla/" class="back">← MPC Drilla</a>
       <nav aria-label="Game">
         <button data-dialog="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.4 12 13 12 14m0 3v.1"/></svg>How to play</button>
         <button data-dialog="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download<span> for MPC</span></button>
