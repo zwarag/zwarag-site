@@ -8,10 +8,15 @@
     if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return
 
     const event = { name, domain, url: location.origin + path }
-    if (name === 'pageview' && document.referrer) {
-      const source = new URL(document.referrer).hostname.replace(/^www\./, '')
-      if (['kavan.at', 'x.com', 't.co', 'twitter.com', 'github.com', 'reddit.com', 'google.com', 'google.at', 'google.de', 'youtube.com', 'news.ycombinator.com'].includes(source)) {
-        event.referrer = `https://${source}/`
+    if (name === 'pageview') {
+      const tags = new URLSearchParams(location.search).getAll('t')
+      if (tags.length === 1 && /^[0-9]{1,4}$/.test(tags[0])) {
+        event.url += `?utm_source=link-${tags[0]}`
+      } else if (document.referrer) {
+        const source = new URL(document.referrer).hostname.replace(/^www\./, '')
+        if (['kavan.at', 'x.com', 't.co', 'twitter.com', 'github.com', 'reddit.com', 'google.com', 'google.at', 'google.de', 'youtube.com', 'news.ycombinator.com'].includes(source)) {
+          event.referrer = `https://${source}/`
+        }
       }
     }
 
