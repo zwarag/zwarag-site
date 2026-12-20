@@ -4,31 +4,33 @@ import Personal from '../components/Personal.astro'
 <Personal title="Privacy · zwarag" description="Check your browser’s privacy signals and see what I count on zwarag.com.">
   <article>
     <h1>Privacy</h1>
-    <p class="lead">I use Plausible to see which projects people try. No analytics cookies or cross-site tracking.</p>
+    <p class="lead">I use self-hosted analytics to see which projects people enjoy. No analytics cookies or cross-site tracking.</p>
 
     <section aria-labelledby="signals">
       <h2 id="signals">Your browser</h2>
-      <dl hidden>
+      <p>To opt out of analytics at any time, turn on either of these browser settings:</p>
+      <dl>
         <div><dt>Do Not Track</dt><dd id="dnt"></dd></div>
         <div><dt>Global Privacy Control</dt><dd id="gpc"></dd></div>
       </dl>
-      <p id="verdict">I respect Do Not Track and Global Privacy Control.</p>
+      <p id="verdict" hidden>I skip analytics for you on this site.</p>
       <noscript>JavaScript is off, so analytics won’t run.</noscript>
-      <small>Checked locally. No analytics on this page.</small>
+      <small>No analytics on this page.</small>
     </section>
 
     <details>
       <summary>What I collect</summary>
-      <p>I count page views, visits from selected sites, link and download clicks, and use of interactive features. Saved progress stays on your device until you clear it.</p>
-      <p>Plausible uses your IP address and browser information to estimate daily visitors. It stores a daily ID, visit times, country, device, browser and operating system, not your IP address.</p>
-      <p>I host Plausible in Austria via Hetzner in Germany. I keep private statistics to compare trends over time, with no automatic expiry.</p>
+      <p>I count page views, referrals and interactions like download clicks. Saved progress stays on your device until you clear it.</p>
+      <p>Your IP address and browser information are briefly processed to estimate daily visitors. My analytics never store your IP address.</p>
+      <p>I use Plausible to compare trends over time. The private statistics include a daily ID, visit times, country, device, browser and operating system. They don’t expire automatically.</p>
       <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts this site, logs IP addresses for security and may process data in the US.</p>
     </details>
     <details>
-      <summary>Your rights &amp; contact</summary>
-      <p>I’m Harrys Kavan, the data controller in St. Pölten, Austria. My legal basis is a legitimate interest in improving and securing this site (GDPR Art. 6(1)(f)).</p>
-      <p><strong>You can object to analytics at any time.</strong> For objections, access, corrections, deletion or restrictions, contact me on <a href="https://x.com/zwarag">X</a> or <a href="https://www.linkedin.com/in/harrys-kavan-1100ab98/">LinkedIn</a>. You can also complain to the Austrian Data Protection Authority or your local regulator.</p>
+      <summary>Your rights</summary>
+      <p>I’m Harrys Kavan, the data controller in St. Pölten, Austria. I rely on my legitimate interest in improving and securing this site (GDPR Art. 6(1)(f)).</p>
+      <p>You can object at any time. I generally can’t link visits to you. Where I can, you may request access, correction, deletion or restriction. You can also complain to the Austrian Data Protection Authority or your local regulator.</p>
     </details>
+    <p>Questions about privacy? Email <a href="mailto:privacy@kavan.at">privacy@kavan.at</a> or reach me on <a href="https://x.com/zwarag">X</a> or <a href="https://www.linkedin.com/in/harrys-kavan-1100ab98/">LinkedIn</a>.</p>
   </article>
 
 <script is:inline>
@@ -37,10 +39,7 @@ import Personal from '../components/Personal.astro'
     const gpc = navigator.globalPrivacyControl === true
     document.getElementById('dnt').textContent = dnt ? 'On' : 'Not detected'
     document.getElementById('gpc').textContent = gpc ? 'On' : 'Not detected'
-    document.getElementById('verdict').textContent = dnt || gpc
-      ? 'I skip analytics for you on this site.'
-      : 'Turn on either signal in your browser to skip analytics.'
-    document.querySelector('dl').hidden = false
+    document.getElementById('verdict').hidden = !dnt && !gpc
   }
   showSignals()
   window.addEventListener('pageshow', event => { if (event.persisted) showSignals() })
