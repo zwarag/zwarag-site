@@ -1,37 +1,78 @@
 ---
 import Personal from '../components/Personal.astro'
 ---
-<Personal title="Privacy · zwarag" description="What I count on zwarag.com, what stays on your device, and how to skip analytics.">
+<Personal title="Privacy · zwarag" description="Check your browser’s privacy signals and see what I count on zwarag.com.">
   <article>
     <h1>Privacy</h1>
-    <p class="lead">I use self-hosted Plausible to understand which pages and features people use. No analytics cookies, ad pixels or cross-site tracking.</p>
+    <p class="lead">I use self-hosted Plausible to see which pages and features people use. No analytics cookies or cross-site tracking.</p>
 
-    <aside><strong>Prefer not to be counted?</strong> Turn on Global Privacy Control or Do Not Track in your browser. I skip analytics when either signal is on. This page never sends analytics.</aside>
+    <section aria-labelledby="signals">
+      <h2 id="signals">Your browser</h2>
+      <dl hidden>
+        <div><dt>Do Not Track</dt><dd id="dnt"></dd></div>
+        <div><dt>Global Privacy Control</dt><dd id="gpc"></dd></div>
+      </dl>
+      <p id="verdict">I skip analytics when either Do Not Track or Global Privacy Control is on.</p>
+      <noscript>JavaScript is off, so analytics won’t run.</noscript>
+      <small>This check stays in your browser. This page never sends analytics.</small>
+    </section>
 
-    <h2>What I count</h2>
-    <p>Page views, clicks on my X profile and the MPC Drilla download, and whether someone starts a beat or turns on video sound. A click doesn’t tell me whether you followed me or finished a download. I don’t collect pad hits, scores or recordings.</p>
-    <p>The browser sends a fixed page path and event name to <code>analytics.qtq.at</code>. For a few common sources, like X and GitHub, it also sends the referring domain. No search terms, query strings, URL fragments or referring paths.</p>
-
-    <h2>How Plausible counts visitors</h2>
-    <p>Like any web request, the connection includes your IP address and browser information. Plausible uses these with the site domain and a secret that changes daily to estimate unique visitors. It stores a pseudonymous identifier, session and event times, country, device category, browser and operating system, not the raw IP address or full user-agent string in its statistics.</p>
-    <p>I run Plausible in Austria behind a Hetzner proxy in Germany. The event route has access logging disabled. The dashboard is private. Plausible has no automatic expiry here; I keep the statistics while I use them to compare how my projects perform over time.</p>
-
-    <h2>Hosting and local saves</h2>
-    <p>GitHub Pages serves this site. GitHub logs IP addresses for security and may process data in the US. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> for retention and international transfers. The full browser simulator saves progress on your device until you reset it or clear site data. Analytics never reads that save.</p>
-
-    <h2>Questions or objections?</h2>
-    <p>I’m Harrys Kavan, the operator and data controller in St. Pölten, Austria. I rely on my legitimate interest in improving and securing this site (GDPR Article 6(1)(f)). <strong>You can object to analytics at any time.</strong> You can also request access, correction, erasure or restriction, and complain to the Austrian Data Protection Authority or your local regulator.</p>
-    <p>Contact me via <a href="https://x.com/zwarag">@zwarag on X</a> or <a href="https://www.linkedin.com/in/harrys-kavan-1100ab98/">LinkedIn</a>. Please don’t post personal details in public.</p>
+    <details>
+      <summary>What I count</summary>
+      <p>Page views, clicks on my X profile and the Drilla download, and whether you start a beat or turn on video sound. No pad hits, scores or recordings.</p>
+      <p>Your browser sends the page path, event name and, for a few sites like X or GitHub, the referring domain to <code>analytics.qtq.at</code>. No query strings or referring paths.</p>
+    </details>
+    <details>
+      <summary>How visitor statistics work</summary>
+      <p>Plausible combines your IP address and browser information with this site’s domain and a daily secret to estimate unique visitors. Statistics include a pseudonymous ID, session and event times, country, device type, browser and operating system, not your raw IP or full user-agent string.</p>
+      <p>I host Plausible in Austria behind a Hetzner proxy in Germany. The analytics route has no access log. I keep private statistics to compare projects over time, with no automatic expiry.</p>
+    </details>
+    <details>
+      <summary>Hosting and local saves</summary>
+      <p>GitHub Pages logs IP addresses for security and may process data in the US. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> for retention and transfers.</p>
+      <p>The full Drilla simulator saves progress on your device until you reset it or clear site data. Analytics never reads that save.</p>
+    </details>
+    <details>
+      <summary>Your rights and how to contact me</summary>
+      <p>I’m Harrys Kavan, the data controller in St. Pölten, Austria. I rely on my legitimate interest in improving and securing this site (GDPR Article 6(1)(f)).</p>
+      <p><strong>You can object to analytics at any time.</strong> You can also request access, correction, erasure or restriction, or complain to the Austrian Data Protection Authority or your local regulator.</p>
+      <p>Contact me via <a href="https://x.com/zwarag">@zwarag on X</a> or <a href="https://www.linkedin.com/in/harrys-kavan-1100ab98/">LinkedIn</a>.</p>
+    </details>
   </article>
+
+<script is:inline>
+  function showSignals() {
+    const dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1'
+    const gpc = navigator.globalPrivacyControl === true
+    document.getElementById('dnt').textContent = dnt ? 'On' : 'Not detected'
+    document.getElementById('gpc').textContent = gpc ? 'On' : 'Not detected'
+    document.getElementById('verdict').textContent = dnt || gpc
+      ? 'I skip analytics for you across this site.'
+      : 'To skip analytics across this site, enable either signal in your browser if supported.'
+    document.querySelector('dl').hidden = false
+  }
+  showSignals()
+  window.addEventListener('pageshow', event => { if (event.persisted) showSignals() })
+  window.addEventListener('focus', showSignals)
+</script>
 </Personal>
 
 <style>
   article { margin: clamp(36px, 7vw, 88px) auto; max-width: 37em; font-size: clamp(17px, 2vw, 19px); line-height: 1.6 }
   article h1 { font-size: clamp(52px, 8vw, 84px) }
-  article h2 { font-size: 1.8em; margin-top: 1.5em }
+  article h2 { font-size: 1.6em }
   .lead { font: 440 1.38em/1.35 var(--book) }
   article p { margin: 1em 0 }
-  aside { padding: .8em 0 .8em 1.1em; border-left: 3px solid var(--copper) }
+  section { margin: 1.8em 0; padding-left: 1em; border-left: 3px solid var(--copper) }
+  dl { margin: .7em 0 }
+  dl div { display: flex; justify-content: space-between; gap: .75em; padding: .18em 0 }
+  dd { margin: 0; font-weight: 600; text-align: right }
+  #verdict { margin: .7em 0 .25em }
+  small { display: block; color: #5e6357 }
+  details { border-top: 1px solid var(--rule) }
+  summary { cursor: pointer; font-weight: 600; padding-block: .8em }
+  summary:hover, summary:focus-visible { color: var(--copper) }
+  details p:first-of-type { margin-top: 0 }
   article a { text-decoration: underline; text-underline-offset: .16em }
   code { font-size: .9em; overflow-wrap: anywhere }
 </style>
