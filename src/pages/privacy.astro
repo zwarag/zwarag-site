@@ -4,7 +4,7 @@ import Personal from '../components/Personal.astro'
 <Personal title="Privacy · zwarag" description="Check your browser’s privacy signals and see what I count on zwarag.com.">
   <article>
     <h1>Privacy</h1>
-    <p class="lead">I use self-hosted Plausible to see which pages and features people use. No analytics cookies or cross-site tracking.</p>
+    <p class="lead">I use Plausible to see which projects people try. No analytics cookies or cross-site tracking.</p>
 
     <section aria-labelledby="signals">
       <h2 id="signals">Your browser</h2>
@@ -12,31 +12,22 @@ import Personal from '../components/Personal.astro'
         <div><dt>Do Not Track</dt><dd id="dnt"></dd></div>
         <div><dt>Global Privacy Control</dt><dd id="gpc"></dd></div>
       </dl>
-      <p id="verdict">I skip analytics when either Do Not Track or Global Privacy Control is on.</p>
+      <p id="verdict">I respect Do Not Track and Global Privacy Control.</p>
       <noscript>JavaScript is off, so analytics won’t run.</noscript>
-      <small>This check stays in your browser. This page never sends analytics.</small>
+      <small>Checked locally. No analytics on this page.</small>
     </section>
 
     <details>
-      <summary>What I count</summary>
-      <p>Page views, clicks on my X profile and the Drilla download, and whether you start a beat or turn on video sound. No pad hits, scores or recordings.</p>
-      <p>Your browser sends the page path, event name and, for a few sites like X or GitHub, the referring domain to <code>analytics.qtq.at</code>. No query strings or referring paths.</p>
+      <summary>What I collect</summary>
+      <p>I count page views, visits from selected sites, link and download clicks, and use of interactive features. Saved progress stays on your device until you clear it.</p>
+      <p>Plausible uses your IP address and browser information to estimate daily visitors. It stores a daily ID, visit times, country, device, browser and operating system, not your IP address.</p>
+      <p>I host Plausible in Austria via Hetzner in Germany. I keep private statistics to compare trends over time, with no automatic expiry.</p>
+      <p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> hosts this site, logs IP addresses for security and may process data in the US.</p>
     </details>
     <details>
-      <summary>How visitor statistics work</summary>
-      <p>Plausible combines your IP address and browser information with this site’s domain and a daily secret to estimate unique visitors. Statistics include a pseudonymous ID, session and event times, country, device type, browser and operating system, not your raw IP or full user-agent string.</p>
-      <p>I host Plausible in Austria behind a Hetzner proxy in Germany. The analytics route has no access log. I keep private statistics to compare projects over time, with no automatic expiry.</p>
-    </details>
-    <details>
-      <summary>Hosting and local saves</summary>
-      <p>GitHub Pages logs IP addresses for security and may process data in the US. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> for retention and transfers.</p>
-      <p>The full Drilla simulator saves progress on your device until you reset it or clear site data. Analytics never reads that save.</p>
-    </details>
-    <details>
-      <summary>Your rights and how to contact me</summary>
-      <p>I’m Harrys Kavan, the data controller in St. Pölten, Austria. I rely on my legitimate interest in improving and securing this site (GDPR Article 6(1)(f)).</p>
-      <p><strong>You can object to analytics at any time.</strong> You can also request access, correction, erasure or restriction, or complain to the Austrian Data Protection Authority or your local regulator.</p>
-      <p>Contact me via <a href="https://x.com/zwarag">@zwarag on X</a> or <a href="https://www.linkedin.com/in/harrys-kavan-1100ab98/">LinkedIn</a>.</p>
+      <summary>Your rights &amp; contact</summary>
+      <p>I’m Harrys Kavan, the data controller in St. Pölten, Austria. My legal basis is a legitimate interest in improving and securing this site (GDPR Art. 6(1)(f)).</p>
+      <p><strong>You can object to analytics at any time.</strong> For objections, access, corrections, deletion or restrictions, contact me on <a href="https://x.com/zwarag">X</a> or <a href="https://www.linkedin.com/in/harrys-kavan-1100ab98/">LinkedIn</a>. You can also complain to the Austrian Data Protection Authority or your local regulator.</p>
     </details>
   </article>
 
@@ -47,8 +38,8 @@ import Personal from '../components/Personal.astro'
     document.getElementById('dnt').textContent = dnt ? 'On' : 'Not detected'
     document.getElementById('gpc').textContent = gpc ? 'On' : 'Not detected'
     document.getElementById('verdict').textContent = dnt || gpc
-      ? 'I skip analytics for you across this site.'
-      : 'To skip analytics across this site, enable either signal in your browser if supported.'
+      ? 'I skip analytics for you on this site.'
+      : 'Turn on either signal in your browser to skip analytics.'
     document.querySelector('dl').hidden = false
   }
   showSignals()
@@ -74,5 +65,4 @@ import Personal from '../components/Personal.astro'
   summary:hover, summary:focus-visible { color: var(--copper) }
   details p:first-of-type { margin-top: 0 }
   article a { text-decoration: underline; text-underline-offset: .16em }
-  code { font-size: .9em; overflow-wrap: anywhere }
 </style>
