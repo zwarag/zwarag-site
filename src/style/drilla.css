@@ -108,7 +108,7 @@ h1 img { display: block; width: 100%; height: auto }
 .transport button:active { transform: translateY(2px) }
 .hint { color: #e9e7ff; width: fit-content; margin: 42px auto 0; font-weight: 500; gap: 10px; text-shadow: 0 2px 4px #050522,0 0 10px #050522; font-size: 15px }
 .hint svg { width: 24px; height: 24px; stroke-width: 1.6 }
-footer { margin: 0 auto; gap: 28px; justify-content: center; color: #b4b1d3; padding: 24px 0 27px; font-size: 14px; font-weight: 600 }
+footer { margin: 0 auto; gap: 8px 28px; flex-wrap: wrap; justify-content: center; color: #b4b1d3; padding: 24px 0 27px; font-size: 14px; font-weight: 600 }
 footer a { gap: 6px }
 footer a:first-child { color: #efeaff }
 footer svg { width: 15px; height: 15px }

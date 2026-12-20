@@ -26,6 +26,7 @@ const download = `${repo}/releases/latest/download/mpc-drilla.zip`
     <meta property="og:url" content={url} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@zwarag" />
+    <script is:inline defer src="/analytics.js"></script>
   </head>
   <body id="top">
     <header>
@@ -101,6 +102,7 @@ const download = `${repo}/releases/latest/download/mpc-drilla.zip`
       <p>Built by <a href="/">Harrys Kavan</a> · <a href={repo}>Source on GitHub</a> · <a href={`${repo}/issues`}>Report a bug</a> · Independent project, not affiliated with Akai Professional.</p>
       <p>Forked from <a href="https://github.com/mattaereal/mpc-quest">MPC Quest</a> © 2026 MPC Quest Contributors · <a href="/drilla/game/license.txt">MIT license</a></p>
       <p>Sounds synthesized with <a href={`${repo}/blob/main/tools/gen_genre_packs.py`}>Drilla’s kit generator</a>. <a href="/drilla/game/cartridges/01-day-one-beats/LICENSE.txt">Kit credits</a> · <a href="/drilla/font-license.txt">Space Grotesk license</a></p>
+      <a href="/privacy/">Privacy</a>
     </footer>
     <script>
       const heading = document.querySelector('h1')!

@@ -150,6 +150,7 @@ function transport() {
   if (mode === 'playing') state('paused', 'Paused')
   else {
     state('playing')
+    document.dispatchEvent(new Event('beat-started'))
     lastTime = now
     animate(now)
     if (deck.getBoundingClientRect().bottom > innerHeight || deck.getBoundingClientRect().top < 0)

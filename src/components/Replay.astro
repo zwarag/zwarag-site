@@ -43,6 +43,7 @@ const { clip, title, description } = Astro.props
     })
     audio.addEventListener('click', () => {
       video.muted = !video.muted
+      if (!video.muted) document.dispatchEvent(new Event('replay-sound-on'))
       if (video.muted) return
       for (const other of clips) if (other !== video) other.muted = true
       stopped = false

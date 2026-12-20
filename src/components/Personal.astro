@@ -24,6 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@zwarag" />
     <meta name="theme-color" content="#f9f6ec" />
+    {Astro.url.pathname !== '/privacy/' && <script is:inline defer src="/analytics.js"></script>}
   </head>
   <body>
     <header>
@@ -34,7 +35,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
       </nav>
     </header>
     <main><slot /></main>
-    <footer>Harrys Kavan <a href="https://www.kavan.at/">Professional profile <span aria-hidden="true">↗</span></a></footer>
+    <footer>
+      Harrys Kavan
+      <a href="/privacy/">Privacy</a>
+      <a href="https://www.kavan.at/">Professional profile <span aria-hidden="true">↗</span></a>
+    </footer>
   </body>
 </html>
 <style is:global>
@@ -54,7 +59,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
   header, footer, nav, .wordmark { display: flex; align-items: center; justify-content: space-between }
   header, footer { padding-block: 26px; font-size: 16px }
   header { border-bottom: 1px solid var(--rule) }
-  footer { border-top: 1px solid var(--rule); color: #5e6357; font-size: 15px }
+  footer { flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--rule); color: #5e6357; font-size: 15px }
   nav { gap: clamp(14px, 3vw, 36px) }
   .wordmark { font: 660 32px/1 var(--book); letter-spacing: -.05em; gap: 11px; padding-top: 4px }
   .wordmark img { margin-top: -6px }
