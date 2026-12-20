@@ -10,7 +10,7 @@
     const event = { name, domain, url: location.origin + path }
     if (name === 'pageview' && document.referrer) {
       const source = new URL(document.referrer).hostname.replace(/^www\./, '')
-      if (['x.com', 't.co', 'twitter.com', 'github.com', 'reddit.com', 'google.com', 'google.at', 'google.de', 'youtube.com', 'news.ycombinator.com'].includes(source)) {
+      if (['kavan.at', 'x.com', 't.co', 'twitter.com', 'github.com', 'reddit.com', 'google.com', 'google.at', 'google.de', 'youtube.com', 'news.ycombinator.com'].includes(source)) {
         event.referrer = `https://${source}/`
       }
     }
