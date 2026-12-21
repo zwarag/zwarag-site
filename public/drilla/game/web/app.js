@@ -3,7 +3,7 @@
 
 (function () {
   const SAVE_KEY = "mpc_quest_save_v1";
-  const ASSET_VER = "drilla-9";
+  const ASSET_VER = "drilla-10";
   const WASM_URL = `mpc_quest.wasm?v=${ASSET_VER}`;
   const PACK_ROOTS = ["../cartridges/", "cartridges/"];
   const DAY_ONE = "01-day-one-beats";
@@ -39,22 +39,14 @@
     Escape: 4,
     Minus: 6,
     Equal: 7,
-    Backspace: 13,
-    KeyM: 17,
+    Enter: 8,
     KeyB: 15,
-    KeyH: 16,
-    KeyN: 14,
     KeyO: 18,
-    KeyP: 20,
-    KeyG: 19,
     KeyT: 21,
   };
 
-  const PREVENT_DEFAULT_CODES = new Set([
-    "Space", "Backspace", "Minus", "Equal", "BracketLeft", "BracketRight",
-  ]);
-
-  const ROW_BORDERS = ["#00e5ff", "#ffaa00", "#ff33cc", "#55ff44"];
+  const WHEEL_KEYS = { BracketLeft: -1, ArrowLeft: -1, BracketRight: 1, ArrowRight: 1 };
+  const ROW_COLORS = ["#66edff", "#ffbe5a", "#ff83dc", "#92f77a"];
   const DEFAULT_NAMES = [
     "KICK", "SNARE", "CL HAT", "OP HAT",
     "808 KICK", "CLAP", "ALT HAT", "RIDE",
@@ -72,12 +64,15 @@
   let wasm = null;
   let audioCtx = null;
   let audioNode = null;
+  let audioGain = null;
+  let muted = false;
   const padEls = new Array(16);
   const btnEls = new Array(NUM_BUTTONS);
   const prevPadRgb = new Int16Array(48).fill(-1);
   const prevBtnLeds = new Int16Array(NUM_BUTTONS).fill(-1);
-  const heldKeyCodes = new Map(); // code -> { kind: "pad" | "btn", id: number }
-  const activePointerReleases = new Set();
+  // Keyboard codes and pointer IDs are distinct, even when they hold the same pad.
+  const held = new Map();
+  let softkeyRevision = -1;
 
   let shiftLatched = false;
   let poweredOff = true;
@@ -100,14 +95,18 @@
   const toastEl = document.getElementById("status-toast");
   const audioBtn = document.getElementById("btn-audio");
   const addGroovesBtn = document.getElementById("btn-add-grooves");
+  const resetBtn = document.getElementById("btn-reset-save");
+  const tools = document.getElementById("tools");
+  const guide = document.getElementById("guide");
+  const deck = document.querySelector(".console");
+  const softkeyLabels = document.querySelectorAll(".softkeys span");
+  const decoder = new TextDecoder();
 
   function setStatus(msg) {
     if (statusEl) statusEl.textContent = msg;
   }
 
   function showToast(msg, durationMs = 2600) {
-    setStatus(msg);
-    if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add("visible");
     if (toastTimer) clearTimeout(toastTimer);
@@ -118,53 +117,76 @@
   }
 
   function setShiftLatched(on) {
-    shiftLatched = Boolean(on);
-    const shiftBtn = btnEls[5];
-    if (shiftBtn) shiftBtn.classList.toggle("latched", shiftLatched);
-    if (wasm && !poweredOff) wasm.mq_button_event(5, shiftLatched ? 1 : 0);
+    shiftLatched = on;
+    btnEls[5].setAttribute("aria-pressed", String(on));
+    if (!btnEls[5].classList.contains("pressed")) wasm.mq_button_event(5, Number(on));
   }
 
-  function releaseShiftLatchIfActive() {
+  function press(el, source, time, velocity = 118) {
+    ensureAudio();
+    if (poweredOff) {
+      if (el === btnEls[24]) bootFromPowerOff();
+      return;
+    }
+    if (held.has(source)) return;
+    held.set(source, el);
+    if (el.classList.contains("pressed")) return;
+    el.classList.add("pressed");
+    advanceClock(time);
+    if (el.dataset.pad !== undefined) wasm.mq_pad_event(Number(el.dataset.pad), velocity, 1);
+    else wasm.mq_button_event(Number(el.dataset.btn), 1);
+  }
+
+  function release(source) {
+    const el = held.get(source);
+    if (!el) return;
+    held.delete(source);
+    for (const other of held.values()) if (el === other) return;
+    el.classList.remove("pressed");
+    if (el.dataset.pad !== undefined) wasm.mq_pad_event(Number(el.dataset.pad), 0, 0);
+    else if (el !== btnEls[5] || !shiftLatched) wasm.mq_button_event(Number(el.dataset.btn), 0);
+    if (shiftLatched && el !== btnEls[5]) setShiftLatched(false);
+  }
+
+  function releaseAll() {
+    for (const source of held.keys()) release(source);
     if (shiftLatched) setShiftLatched(false);
   }
 
-  function isPadHeldByKeys(pad) {
-    for (const entry of heldKeyCodes.values()) {
-      if (entry.kind === "pad" && entry.id === pad) return true;
-    }
-    return false;
-  }
-
-  function isBtnHeldByKeys(btnId) {
-    for (const entry of heldKeyCodes.values()) {
-      if (entry.kind === "btn" && entry.id === btnId) return true;
-    }
-    return false;
-  }
-
-  function releaseAllHeldKeys() {
-    if (activePointerReleases.size > 0) {
-      for (const fn of Array.from(activePointerReleases)) fn();
-    }
-    if (heldKeyCodes.size === 0) return;
-    const pads = new Set();
-    const btns = new Set();
-    for (const entry of heldKeyCodes.values()) {
-      if (entry.kind === "pad") pads.add(entry.id);
-      else if (entry.kind === "btn") btns.add(entry.id);
-    }
-    heldKeyCodes.clear();
-
-    for (const pad of pads) {
-      if (padEls[pad]) padEls[pad].classList.remove("pressed");
-      if (wasm && !poweredOff) wasm.mq_pad_event(pad, 0, 0);
-    }
-    for (const btnId of btns) {
-      if (btnEls[btnId]) btnEls[btnId].classList.remove("pressed");
-      if (wasm && !poweredOff && !(btnId === 5 && shiftLatched)) {
-        wasm.mq_button_event(btnId, 0);
+  function bindPress(el) {
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      if (document.activeElement !== deck) deck.focus({ preventScroll: true });
+      if (el === btnEls[5]) {
+        if (!poweredOff) setShiftLatched(!shiftLatched);
+        return;
       }
-    }
+      el.setPointerCapture(e.pointerId);
+      let velocity = 118;
+      if (el.dataset.pad !== undefined) {
+        // Strike higher for ghost notes, lower for accents.
+        const rect = el.getBoundingClientRect();
+        const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        velocity = Math.round(38 + y * 88);
+      }
+      press(el, e.pointerId, e.timeStamp, velocity);
+    });
+    const end = (e) => release(e.pointerId);
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+    el.addEventListener("lostpointercapture", end);
+    el.addEventListener("contextmenu", (e) => e.preventDefault());
+    // Native keyboard and assistive activation have no preceding pointerdown.
+    el.addEventListener("click", (e) => {
+      if (e.detail !== 0) return;
+      if (el === btnEls[5]) {
+        if (!poweredOff) setShiftLatched(!shiftLatched);
+        return;
+      }
+      press(el, el, e.timeStamp);
+      release(el);
+    });
   }
 
   function buildPadGrid() {
@@ -177,53 +199,38 @@
         const el = document.createElement("button");
         el.className = "pad";
         el.dataset.pad = String(pad);
-        el.style.borderColor = ROW_BORDERS[row];
+        el.style.setProperty("--row", ROW_COLORS[row]);
+        el.setAttribute("aria-keyshortcuts", PAD_KEYS[pad]);
         el.innerHTML =
-          `<div class="pad-top"><span>P${pad + 1}</span><span class="pad-key">${PAD_KEYS[pad]}</span></div>` +
-          `<div class="pad-name" id="pad-name-${pad}">${DEFAULT_NAMES[pad]}</div>`;
-
-        let isDown = false;
-        const release = () => {
-          if (!isDown) return;
-          isDown = false;
-          activePointerReleases.delete(release);
-          el.classList.remove("pressed");
-          if (wasm && !poweredOff) wasm.mq_pad_event(pad, 0, 0);
-          releaseShiftLatchIfActive();
-        };
-        el.addEventListener("pointerdown", (e) => {
-          e.preventDefault();
-          ensureAudio();
-          if (poweredOff || isDown) return;
-          isDown = true;
-          activePointerReleases.add(release);
-          try { el.setPointerCapture(e.pointerId); } catch (_) {}
-          el.classList.add("pressed");
-          // Vertical pad velocity sensitivity: top = soft ghost (~38), bottom = hard accent (126)!
-          const rect = el.getBoundingClientRect();
-          const relY = rect.height > 0 ? Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)) : 0.85;
-          const vel = Math.round(38 + relY * 88);
-          if (wasm) {
-            advanceClock(e.timeStamp);
-            wasm.mq_pad_event(pad, vel, 1);
-          }
-        });
-        el.addEventListener("pointerup", release);
-        el.addEventListener("pointercancel", release);
-        el.addEventListener("lostpointercapture", release);
+          `<strong>P${pad + 1}</strong><kbd>${PAD_KEYS[pad]}</kbd>` +
+          `<span class="pad-name" id="pad-name-${pad}">${DEFAULT_NAMES[pad]}</span>`;
+        bindPress(el);
         grid.appendChild(el);
         padEls[pad] = el;
       }
     }
   }
 
+  function updateSoundButton() {
+    const running = audioCtx.state === "running";
+    const action = !running ? "Enable sound" : muted ? "Unmute sound" : "Mute sound";
+    audioBtn.title = action;
+    audioBtn.setAttribute("aria-label", action);
+    audioBtn.querySelector("span").textContent = !running ? "Sound" : muted ? "Muted" : "Sound on";
+    audioBtn.classList.toggle("ready", running && !muted);
+    audioBtn.classList.toggle("muted", muted);
+  }
+
   function ensureAudio() {
     if (audioCtx) {
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (audioCtx.state !== "running") audioCtx.resume();
       return;
     }
     const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextCtor) return;
+    if (!AudioContextCtor) {
+      showToast("This browser does not support Web Audio.");
+      return;
+    }
     try {
       audioCtx = new AudioContextCtor({ latencyHint: "interactive" });
     } catch (_) {
@@ -234,7 +241,7 @@
     audioNode.onaudioprocess = (ev) => {
       const outL = ev.outputBuffer.getChannelData(0);
       const outR = ev.outputBuffer.getChannelData(1);
-      if (!wasm || poweredOff) {
+      if (!wasm || poweredOff || guide.open || document.hidden) {
         outL.fill(0);
         outR.fill(0);
         return;
@@ -295,9 +302,11 @@
       }
       resampPos -= drop;
     };
-    audioNode.connect(audioCtx.destination);
-    audioBtn.textContent = "Audio Active";
-    audioBtn.classList.add("ready");
+    audioGain = audioCtx.createGain();
+    audioNode.connect(audioGain);
+    audioGain.connect(audioCtx.destination);
+    audioCtx.addEventListener("statechange", updateSoundButton);
+    updateSoundButton();
   }
 
   function copyBytesToWasm(bytes, header = null) {
@@ -312,7 +321,7 @@
 
   function readIoString(len) {
     const ptr = wasm.mq_io_buf_ptr();
-    return new TextDecoder().decode(new Uint8Array(wasm.memory.buffer, ptr, len));
+    return decoder.decode(new Uint8Array(wasm.memory.buffer, ptr, len));
   }
 
   function formatKnobPct(knob, v) {
@@ -342,6 +351,7 @@
   }
 
   function updateKnobLabels() {
+    if (tools.hidden) return;
     if (!wasm || typeof wasm.mq_get_knob_label !== "function") return;
     for (let i = 0; i < 3; ++i) {
       const k = KNOBS[i + 1];
@@ -350,6 +360,15 @@
       const n = wasm.mq_get_knob_label(i);
       const text = n > 0 ? readIoString(n) : k.defaultLbl;
       if (el.textContent !== text) el.textContent = text;
+    }
+  }
+
+  function updateSoftkeys() {
+    const revision = wasm.mq_softkey_revision();
+    if (revision === softkeyRevision) return;
+    softkeyRevision = revision;
+    for (let i = 0; i < softkeyLabels.length; i++) {
+      softkeyLabels[i].textContent = readIoString(wasm.mq_get_softkey_label(i));
     }
   }
 
@@ -457,22 +476,28 @@
   }
 
   let visibleLayout = -1;
+  let padContext = -1;
   function refreshPadLabels() {
-    if (!wasm || typeof wasm.mq_get_physical_pad_label !== "function") return;
+    padContext = wasm.mq_pad_context();
+    deck.classList.toggle("menu", padContext !== 0);
     for (let p = 0; p < 16; ++p) {
       const n = wasm.mq_get_physical_pad_label(p);
-      const el = document.getElementById(`pad-name-${p}`);
-      if (el && n > 0) el.textContent = readIoString(n);
+      const text = n ? readIoString(n) : "";
+      padEls[p].querySelector(".pad-name").textContent = text;
+      padEls[p].title = text;
     }
-    const lb = document.getElementById("btn-layout");
-    if (lb && typeof wasm.mq_get_layout === "function") {
-      visibleLayout = wasm.mq_get_layout();
-      lb.textContent = visibleLayout === 1 ? "Layout: Mirrored" : "Layout: Standard";
-    }
+    visibleLayout = wasm.mq_get_layout();
+    document.getElementById("layout").textContent = visibleLayout === 1 ? "Mirrored" : "Standard";
   }
 
   function restoreSave() {
-    const raw = localStorage.getItem(SAVE_KEY);
+    let raw;
+    try {
+      raw = localStorage.getItem(SAVE_KEY);
+    } catch {
+      showToast("Browser storage blocked. Progress won't be saved.");
+      raw = null;
+    }
     if (raw === null) {
       wasm.mq_first_launch();
       return;
@@ -488,7 +513,11 @@
     if (!wasm.mq_consume_save_dirty()) return false;
     const len = wasm.mq_export_save();
     if (len > 0) {
-      localStorage.setItem(SAVE_KEY, readIoString(len));
+      try {
+        localStorage.setItem(SAVE_KEY, readIoString(len));
+      } catch {
+        showToast("Could not save progress in this browser.");
+      }
     }
     return true;
   }
@@ -499,14 +528,12 @@
     for (let p = 0; p < 16; ++p) {
       const el = padEls[p];
       if (!el) continue;
-      el.style.background = "#20242f";
-      el.style.boxShadow = "none";
-      el.classList.remove("pressed");
+      el.classList.remove("lit", "pressed");
     }
     for (let id = 0; id < NUM_BUTTONS; ++id) {
       const btnEl = btnEls[id];
       if (!btnEl) continue;
-      btnEl.classList.remove("led-on", "pressed", "latched");
+      btnEl.classList.remove("led-on", "pressed");
       btnEl.style.removeProperty("--led-alpha");
     }
   }
@@ -525,14 +552,9 @@
       prevPadRgb[i + 2] = b;
       const el = padEls[p];
       if (!el) continue;
-      const lum = Math.max(r, g, b);
-      if (lum > 10) {
-        el.style.background = `rgb(${Math.min(255, 24 + r * 0.72)}, ${Math.min(255, 28 + g * 0.72)}, ${Math.min(255, 36 + b * 0.72)})`;
-        el.style.boxShadow = `0 0 ${Math.round(lum / 12)}px rgba(${r}, ${g}, ${b}, 0.75), inset 0 0 12px rgba(${r}, ${g}, ${b}, 0.45)`;
-      } else {
-        el.style.background = "#20242f";
-        el.style.boxShadow = "none";
-      }
+      const lit = Math.max(r, g, b) > 10;
+      el.classList.toggle("lit", lit);
+      if (lit) el.style.setProperty("--led", `rgb(${r}, ${g}, ${b})`);
     }
   }
 
@@ -565,17 +587,17 @@
     ctx.fillText("POWERED OFF", LCD_W / 2, LCD_H / 2 - 8);
     ctx.fillStyle = "#434f68";
     ctx.font = "11px sans-serif";
-    ctx.fillText("Click PWR to boot MPC Drilla", LCD_W / 2, LCD_H / 2 + 14);
+    ctx.fillText("Mix → Power to restart", LCD_W / 2, LCD_H / 2 + 14);
   }
 
   async function restartSystem(toastMsg) {
     if (!wasm || handlingExit) return;
     handlingExit = true;
-    addGroovesBtn.disabled = true;
+    addGroovesBtn.disabled = resetBtn.disabled = true;
+    setStatus("Loading beats…");
     try {
-      releaseAllHeldKeys();
-      shiftLatched = false;
-      if (btnEls[5]) btnEls[5].classList.remove("latched");
+      releaseAll();
+      softkeyRevision = -1;
       poweredOff = true;
       resampLen = 0;
       resampPos = 0;
@@ -585,15 +607,15 @@
       packs = packs.filter(registerPack);
       pushKnobDefaults();
       resetKnobLabels();
-      if (toastMsg) showToast(toastMsg);
 
       if (packs[0]?.slug !== DAY_ONE || !(await startKitLoad(packs[0]))) {
-        setStatus("Day One unavailable. Using built-in synth sounds.");
-      } else if (!toastMsg) {
-        setStatus("Ready. Tap a pad or press Space!");
+        showToast("Day One unavailable. Using built-in synth sounds.");
+      } else if (toastMsg) {
+        showToast(toastMsg);
       }
+      setStatus("");
       poweredOff = false;
-      addGroovesBtn.disabled = false;
+      addGroovesBtn.disabled = resetBtn.disabled = false;
       lastTime = performance.now();
     } finally {
       handlingExit = false;
@@ -708,15 +730,16 @@
     }
 
     if (action === 3) {
-      releaseAllHeldKeys();
-      shiftLatched = false;
+      releaseAll();
+      for (const label of softkeyLabels) label.textContent = "";
+      resetBtn.disabled = true;
       poweredOff = true;
       resampLen = 0;
       resampPos = 0;
       clearAllLeds();
       resetKnobLabels();
       drawPowerOffScreen();
-      showToast("MPC Drilla powered off — click PWR to boot");
+      showToast("Powered off. Choose Mix → Power to restart.");
       return;
     }
 
@@ -737,12 +760,14 @@
     const dt = Math.min(0.1, (now - lastTime) / 1000);
     lastTime = now;
     // Never queue a boot groove for later playback behind browser autoplay restrictions.
-    if (wasm && !poweredOff && !handlingExit) wasm.mq_tick(dt, audioCtx?.state === "running");
+    if (wasm && !poweredOff && !handlingExit && !guide.open && !document.hidden) {
+      wasm.mq_tick(dt, audioCtx?.state === "running");
+    }
   }
 
   function frameLoop(now) {
     advanceClock(now);
-    if (wasm && !poweredOff && !handlingExit) {
+    if (wasm && !poweredOff && !handlingExit && !guide.open) {
       if (typeof wasm.mq_get_exit_action === "function") {
         const action = wasm.mq_get_exit_action();
         if (action !== 0) {
@@ -767,87 +792,69 @@
       const rgbaPtr = wasm.mq_render_rgba();
       imgData.data.set(new Uint8ClampedArray(wasm.memory.buffer, rgbaPtr, LCD_W * LCD_H * 4));
       ctx.putImageData(imgData, 0, 0);
+      updateSoftkeys();
       updatePadLedVisuals();
       updateButtonLeds();
       updateKnobLabels();
 
-      if (persistSaveIfDirty() || visibleLayout !== wasm.mq_get_layout()) {
+      if (persistSaveIfDirty() || visibleLayout !== wasm.mq_get_layout() || padContext !== wasm.mq_pad_context()) {
         refreshPadLabels();
       }
     }
     requestAnimationFrame(frameLoop);
   }
 
+  function turnWheel(delta, time) {
+    ensureAudio();
+    if (poweredOff) return;
+    advanceClock(time);
+    wasm.mq_encoder_event(delta);
+    if (shiftLatched) setShiftLatched(false);
+  }
+
   function bindControls() {
-    audioBtn.addEventListener("click", ensureAudio);
+    const toolsBtn = document.getElementById("btn-tools");
+    toolsBtn.addEventListener("click", () => {
+      tools.hidden = !tools.hidden;
+      toolsBtn.setAttribute("aria-expanded", String(!tools.hidden));
+      if (tools.hidden && shiftLatched) setShiftLatched(false);
+    });
+    document.getElementById("btn-guide").addEventListener("click", (e) => {
+      if (e.detail) deck.focus({ preventScroll: true });
+      releaseAll();
+      guide.showModal();
+    });
+    guide.addEventListener("close", () => { lastTime = performance.now(); });
 
-    const layoutBtn = document.getElementById("btn-layout");
-    if (layoutBtn) {
-      layoutBtn.addEventListener("click", () => {
+    audioBtn.addEventListener("click", () => {
+      if (audioCtx?.state !== "running") {
         ensureAudio();
-        if (wasm && !poweredOff && typeof wasm.mq_toggle_layout === "function") {
-          wasm.mq_toggle_layout();
-          refreshPadLabels();
-        }
-      });
+        return;
+      }
+      muted = !muted;
+      audioGain.gain.setTargetAtTime(muted ? 0 : 1, audioCtx.currentTime, .005);
+      updateSoundButton();
+    });
+    // Some mobile browsers grant audio playback only at touch release.
+    document.addEventListener("pointerup", (event) => {
+      if (audioCtx?.state === "suspended" && held.has(event.pointerId)) audioCtx.resume();
+    }, { capture: true });
+
+    document.querySelectorAll("[data-btn]").forEach((el) => {
+      btnEls[Number(el.dataset.btn)] = el;
+      bindPress(el);
+    });
+    for (const [code, id] of Object.entries(CODE_TO_BTN)) {
+      const key = code === "Minus" ? "-" : code === "Equal" ? "=" : code.replace(/^Key/, "").replace(/^Shift.*/, "Shift");
+      btnEls[id].setAttribute("aria-keyshortcuts", key);
     }
-
-    document.querySelectorAll("[data-btn]").forEach((btnEl) => {
-      const id = Number(btnEl.dataset.btn);
-      if (id >= 0 && id < NUM_BUTTONS) btnEls[id] = btnEl;
-
-      let isDown = false;
-      const release = () => {
-        if (!isDown) return;
-        isDown = false;
-        activePointerReleases.delete(release);
-        btnEl.classList.remove("pressed");
-        if (id === 5) return; // SHIFT stays latched until next pad/button click or second SHIFT click
-        if (wasm && !poweredOff) wasm.mq_button_event(id, 0);
-        releaseShiftLatchIfActive();
-      };
-      btnEl.addEventListener("pointerdown", (e) => {
-        e.preventDefault();
-        ensureAudio();
-
-        if (poweredOff) {
-          if (id === 24) bootFromPowerOff();
-          return;
-        }
-
-        if (id === 5) {
-          if (isDown) return;
-          isDown = true;
-          activePointerReleases.add(release);
-          try { btnEl.setPointerCapture(e.pointerId); } catch (_) {}
-          btnEl.classList.add("pressed");
-          setShiftLatched(!shiftLatched);
-          return;
-        }
-
-        if (isDown) return;
-        isDown = true;
-        activePointerReleases.add(release);
-        try { btnEl.setPointerCapture(e.pointerId); } catch (_) {}
-        btnEl.classList.add("pressed");
-        if (wasm) {
-          advanceClock(e.timeStamp);
-          wasm.mq_button_event(id, 1);
-        }
-      });
-
-      btnEl.addEventListener("pointerup", release);
-      btnEl.addEventListener("pointercancel", release);
-      btnEl.addEventListener("lostpointercapture", release);
-    });
-
-    document.getElementById("enc-left").addEventListener("click", () => {
-      ensureAudio();
-      if (wasm && !poweredOff) wasm.mq_encoder_event(-1);
-    });
-    document.getElementById("enc-right").addEventListener("click", () => {
-      ensureAudio();
-      if (wasm && !poweredOff) wasm.mq_encoder_event(1);
+    document.getElementById("enc-left").addEventListener("click", (e) => turnWheel(-1, e.timeStamp));
+    document.getElementById("enc-right").addEventListener("click", (e) => turnWheel(1, e.timeStamp));
+    // Pointer use should leave Space and Enter with the instrument, not the last toolbar button.
+    document.querySelector(".trainer").addEventListener("click", (e) => {
+      if (e.detail && !guide.open && document.activeElement !== deck && e.target.closest("button")) {
+        deck.focus({ preventScroll: true });
+      }
     });
 
     KNOBS.forEach((k) => {
@@ -889,109 +896,54 @@
       const pack = { slug: `local-${n}`, bytes };
       if (registerPack(pack)) {
         packs.push(pack);
-        setStatus("Added to Beat Highway → Grooves for this session.");
+        refreshPadLabels();
+        showToast("Added to Grooves for this session.");
       } else {
         showToast("Could not add grooves. Check for invalid JSON, duplicate IDs or a full library.");
       }
     });
 
-    document.getElementById("btn-reset-save").addEventListener("click", () => {
-      localStorage.removeItem(SAVE_KEY);
-      if (wasm) {
-        const empty = new TextEncoder().encode("{}");
-        wasm.mq_load_save(copyBytesToWasm(empty));
-        refreshPadLabels();
+    resetBtn.addEventListener("click", () => {
+      if (!window.confirm("Erase simulator scores, practice progress and settings in this browser? This cannot be undone.")) return;
+      try {
+        localStorage.removeItem(SAVE_KEY);
+      } catch {
+        showToast("Browser storage blocked. Save not cleared.");
+        return;
       }
-      showToast("Save data cleared.");
+      if (pendingKit) {
+        pendingKit.controller.abort();
+        pendingKit = null;
+      }
+      restartSystem("Save cleared.");
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || !wasm) return;
-      if (e.target?.tagName === "INPUT" && e.target.type !== "range") return;
+      if (guide.open || e.ctrlKey || e.metaKey || e.altKey || !wasm || e.isComposing) return;
       const code = e.code;
-
-      if (code in CODE_TO_PAD) {
-        e.preventDefault();
-        ensureAudio();
-        if (poweredOff) return;
-        const pad = CODE_TO_PAD[code];
-        if (!heldKeyCodes.has(code)) {
-          heldKeyCodes.set(code, { kind: "pad", id: pad });
-          if (padEls[pad]) padEls[pad].classList.add("pressed");
-          advanceClock(e.timeStamp);
-          wasm.mq_pad_event(pad, 118, 1);
-        }
-      } else if (code in CODE_TO_BTN) {
-        if (PREVENT_DEFAULT_CODES.has(code)) e.preventDefault();
-        ensureAudio();
-        if (poweredOff) return;
-        const btnId = CODE_TO_BTN[code];
-        if (!heldKeyCodes.has(code)) {
-          const alreadyHeld = isBtnHeldByKeys(btnId);
-          heldKeyCodes.set(code, { kind: "btn", id: btnId });
-          if (btnId === 5 && shiftLatched) {
-            shiftLatched = false;
-            if (btnEls[5]) btnEls[5].classList.remove("latched");
-          }
-          if (btnEls[btnId]) btnEls[btnId].classList.add("pressed");
-          if (!alreadyHeld) {
-            advanceClock(e.timeStamp);
-            wasm.mq_button_event(btnId, 1);
-          }
-        }
-      } else if (code === "BracketLeft") {
-        e.preventDefault();
-        ensureAudio();
-        if (!poweredOff) wasm.mq_encoder_event(-1);
-      } else if (code === "BracketRight") {
-        e.preventDefault();
-        ensureAudio();
-        if (!poweredOff) wasm.mq_encoder_event(1);
+      if (e.target instanceof HTMLInputElement && (e.target.type !== "range" || code.startsWith("Arrow"))) return;
+      if (e.target instanceof HTMLButtonElement && (code === "Enter" || code === "Space")) {
+        if (e.repeat) e.preventDefault();
+        return;
       }
+      if (code in WHEEL_KEYS) {
+        e.preventDefault();
+        turnWheel(WHEEL_KEYS[code], e.timeStamp);
+        return;
+      }
+      // Match the printed key on QWERTZ as well as the physical pad position.
+      const padCode = code === "KeyY" && e.key.toLowerCase() === "z" ? "KeyZ" : code;
+      const el = padCode in CODE_TO_PAD ? padEls[CODE_TO_PAD[padCode]] : btnEls[CODE_TO_BTN[code]];
+      if (!el) return;
+      e.preventDefault();
+      if (!e.repeat) press(el, code, e.timeStamp);
     });
 
-    window.addEventListener("keyup", (e) => {
-      const code = e.code;
-      const held = heldKeyCodes.get(code);
-      if (held) {
-        heldKeyCodes.delete(code);
-        if (held.kind === "pad") {
-          if (!isPadHeldByKeys(held.id)) {
-            if (padEls[held.id]) padEls[held.id].classList.remove("pressed");
-            if (wasm && !poweredOff) {
-              wasm.mq_pad_event(held.id, 0, 0);
-              releaseShiftLatchIfActive();
-            }
-          }
-        } else if (held.kind === "btn") {
-          if (!isBtnHeldByKeys(held.id)) {
-            if (btnEls[held.id]) btnEls[held.id].classList.remove("pressed");
-            if (wasm && !poweredOff && !(held.id === 5 && shiftLatched)) {
-              wasm.mq_button_event(held.id, 0);
-              if (held.id !== 5) releaseShiftLatchIfActive();
-            }
-          }
-        }
-      } else if (wasm && !poweredOff) {
-        if (code in CODE_TO_PAD) {
-          const pad = CODE_TO_PAD[code];
-          if (padEls[pad]) padEls[pad].classList.remove("pressed");
-          wasm.mq_pad_event(pad, 0, 0);
-          releaseShiftLatchIfActive();
-        } else if (code in CODE_TO_BTN) {
-          const btnId = CODE_TO_BTN[code];
-          if (btnEls[btnId]) btnEls[btnId].classList.remove("pressed");
-          if (!(btnId === 5 && shiftLatched)) {
-            wasm.mq_button_event(btnId, 0);
-            if (btnId !== 5) releaseShiftLatchIfActive();
-          }
-        }
-      }
-    });
-
-    window.addEventListener("blur", releaseAllHeldKeys);
+    window.addEventListener("keyup", (e) => release(e.code));
+    window.addEventListener("blur", releaseAll);
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) releaseAllHeldKeys();
+      if (document.hidden) releaseAll();
+      else lastTime = performance.now();
     });
   }
 
@@ -1010,7 +962,7 @@
       await restartSystem();
       requestAnimationFrame(frameLoop);
     } catch (err) {
-      setStatus(`Failed to load mpc_quest.wasm (${err.message}). Run python3 tools/build.py web first.`);
+      setStatus(`Could not load MPC Drilla (${err.message}). Reload to try again.`);
     }
   }
 

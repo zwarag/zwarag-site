@@ -21,8 +21,22 @@ export function highway(canvas, pads) {
   const horizon = new Image()
   horizon.src = '/drilla/sunset.png'
   const keys = pads.map(pad => pad.querySelector('kbd').textContent)
-  const impacts = pads.map(() => ({grade: 0, until: 0}))
+  const lanes = Array.from({length: 4}, () => ({name: '', grade: 0, until: 0}))
+  const flashes = new Float64Array(pads.length)
+  let judged = new Uint8Array(0)
   let first = 0
+  let cues = 0, demos = 0
+
+  function updatePads(nextCues, nextDemos) {
+    if (nextCues === cues && nextDemos === demos) return
+    for (let i = 0; i < pads.length; ++i) {
+      const bit = 1 << i
+      if ((nextCues ^ cues) & bit) pads[i].classList.toggle('cue', Boolean(nextCues & bit))
+      if ((nextDemos ^ demos) & bit) pads[i].classList.toggle('demo', Boolean(nextDemos & bit))
+    }
+    cues = nextCues
+    demos = nextDemos
+  }
 
   function line(x, y, x2, y2, color, width = 2) {
     ctx.strokeStyle = color
@@ -108,69 +122,87 @@ export function highway(canvas, pads) {
     ctx.fillRect(x - half + 6, y - size, 2 * half - 12, 3)
     ctx.fillStyle = '#00003055'
     ctx.fillRect(x - half, y + size - 4, 2 * half, 5)
-    label(keys[pad], x - half * .57, y + 1, Math.max(16, size * 1.5), '#071431')
+    label(keys[pad], x - half * .57, y + 1, Math.max(17, size * 1.65), '#071431')
     ctx.globalAlpha = 1
   }
 
-  function draw(notes, beat, now, game) {
+  function draw(notes, beat, now, game, demo) {
     ctx.drawImage(backdrop, 0, 0)
     for (let b = Math.ceil(beat * 2); b < (beat + lookahead) * 2; ++b) {
       const y = height(b / 2 - beat)
       const half = pitch(y) * 2 - 3
       if (y < target - 24) line(center - half, y, center + half, y, b % 2 ? '#302b5c' : '#494272', b % 8 ? 2 : 4)
     }
-    if (game) {
-      while (first < notes.length) {
-        const grade = game.mq_arcade_judgment(first)
-        if (!grade) break
-        const impact = impacts[notes[first++].pad]
-        impact.grade = grade
-        impact.until = now + 430
+    let last = first
+    let upcoming = 0
+    // Chord members can be graded out of order. Remember each impact once.
+    while (last < notes.length && notes[last].beat - beat <= lookahead) {
+      const {pad, beat: at} = notes[last]
+      if (game && !judged[last]) {
+        const grade = demo ? Number(at <= beat) : game.mq_arcade_judgment(last)
+        if (grade) {
+          judged[last] = grade
+          const lane = lanes[pad % 4]
+          lane.grade = demo ? 0 : grade
+          lane.until = now + (demo ? 145 : 390)
+          if (demo) flashes[pad] = lane.until
+        } else if (at - beat <= .45) upcoming |= 1 << pad
       }
-      // A chord's second pad may be hit while the first one is still pending.
-      if (first < notes.length) {
-        for (let i = first + 1; i < notes.length && notes[i].beat === notes[first].beat; ++i) {
-          const grade = game.mq_arcade_judgment(i)
-          if (grade) {
-            impacts[notes[i].pad].grade = grade
-            impacts[notes[i].pad].until = now + 430
-          }
-        }
-      }
-      if (beat < 0) label(Math.ceil(-beat), center, 60, 64, '#fff')
-      else label(`${game.mq_arcade_hits()} / ${notes.length}`, center, 33, 25, '#fff')
+      ++last
     }
+    while (first < last && judged[first]) ++first
+    let playing = 0
+    if (demo) {
+      for (let i = 0; i < flashes.length; ++i) if (flashes[i] > now) playing |= 1 << i
+    }
+    updatePads(upcoming, playing)
     for (let i = 0; i < 4; ++i) {
+      const {name, grade, until} = lanes[i]
+      if (!name) continue
       const x = center + (i - 1.5) * 140
       ctx.lineWidth = 3
       ctx.strokeStyle = '#d7d9ff'
       ctx.strokeRect(x - 60, target - 24, 120, 48)
-      for (let pad = i; pad < 16; pad += 4) {
-        const {grade, until} = impacts[pad]
-        if (now >= until) continue
-        ctx.globalAlpha = Math.min(1, (until - now) / 160)
-        ctx.fillStyle = inks[grade]
+      if (now < until) {
+        ctx.globalAlpha = Math.min(1, (until - now) / 115)
+        ctx.fillStyle = inks[grade] || '#66f9fa'
         if (grade === 2 || grade === 3) ctx.fillRect(x - 60, target + (grade === 2 ? -27 : 17), 120, 10)
         else ctx.fillRect(x - 60, target - 24, 120, 48)
-        label(judgments[grade], x, 431, 21, inks[grade])
         ctx.globalAlpha = 1
       }
+      if (grade && now < until) label(judgments[grade], x, 431, 25, inks[grade])
+      else label(name, x, 431, 26, '#eceaff')
       ctx.fillStyle = '#fff'
       ctx.beginPath()
-      ctx.arc(x, target, 6, 0, Math.PI * 2)
+      ctx.arc(x, target, 8, 0, Math.PI * 2)
       ctx.fill()
     }
-    let last = first
-    while (last < notes.length && notes[last].beat - beat <= lookahead) ++last
     for (let i = last - 1; i >= first; --i) {
-      if (!game || !game.mq_arcade_judgment(i)) drawNote(notes[i].pad, notes[i].beat - beat)
+      if (!judged[i]) drawNote(notes[i].pad, notes[i].beat - beat)
     }
   }
   return {
     ready: horizon.decode().then(buildRoad), draw,
+    clearPads() { updatePads(0, 0) },
     reset(notes) {
       first = 0
-      for (const impact of impacts) impact.until = 0
+      if (judged.length < notes.length) judged = new Uint8Array(notes.length)
+      else judged.fill(0)
+      flashes.fill(0)
+      for (const lane of lanes) {
+        lane.name = ''
+        lane.until = 0
+      }
+      let used = 0
+      for (const note of notes) used |= 1 << note.pad
+      for (let i = 0; i < pads.length; ++i) {
+        const active = Boolean(used & (1 << i))
+        pads[i].classList.toggle('active', active)
+        if (active) {
+          const lane = lanes[i % 4]
+          lane.name += (lane.name ? ' / ' : '') + keys[i]
+        }
+      }
       draw(notes, -.52, 0, null)
     },
   }
